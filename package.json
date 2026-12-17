@@ -1,0 +1,17 @@
+{
+  "name": "ai-video-lab",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "AI動画生成ツール比較・検証メディアサイト「AI動画ラボ」",
+  "scripts": {
+    "dev": "astro dev --host --port 4327",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "astro": "^4.16.0"
+  }
+}

@@ -1,0 +1,147 @@
+---
+// トップページ
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import DiagnosisGuide from '../components/DiagnosisGuide.astro';
+import CTASection from '../components/CTASection.astro';
+import { SITE_CONFIG, SITE_ARTICLES } from '../config/site.config';
+
+const pageTitle = `${SITE_CONFIG.name} | AI動画生成ツール比較・検証メディア`;
+const pageDescription =
+  'Pollo AI・Kling AI・Vidu・Runway Gen-2など主要AI動画生成ツールの料金・画質・商用利用・使いやすさを比較・整理。目的に合うツール選びをサポートする比較メディアです。';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_CONFIG.name,
+  url: SITE_CONFIG.url,
+  description: SITE_CONFIG.description,
+  inLanguage: SITE_CONFIG.lang,
+};
+
+const latestArticles = SITE_ARTICLES;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  structuredData={structuredData}
+  currentPath="/"
+>
+  <Hero />
+
+  <ComparisonTable />
+
+  <section class="articles-section" aria-labelledby="articles-title">
+    <div class="container">
+      <header class="section-header">
+        <div class="section-header-text">
+          <h2 id="articles-title" class="section-title-text">ツール別レビュー記事</h2>
+          <p class="section-subtitle">各AI動画生成ツールの料金プラン・機能・商用利用の注意点をまとめています。</p>
+        </div>
+        <a href="/articles/" class="section-link">
+          すべての記事を見る
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </header>
+
+      <div class="articles-grid grid grid-2">
+        {latestArticles.map((article) => (
+          <ArticleCard
+            title={article.title}
+            excerpt={article.excerpt}
+            href={article.href}
+            image={article.image}
+            imageAlt={article.imageAlt}
+            category={article.category}
+            publishDate={article.publishDate}
+            updateDate={article.updateDate}
+            readTime={article.readTime}
+            tags={article.tags}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <DiagnosisGuide />
+
+  <CTASection />
+</BaseLayout>
+
+<style>
+  .articles-section {
+    padding: var(--space-3xl) 0;
+    background: var(--color-bg);
+  }
+
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: var(--space-2xl);
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 768px) {
+    .section-header {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  .section-title-text {
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    color: var(--color-text);
+    margin-bottom: var(--space-xs);
+  }
+
+  .section-subtitle {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    max-width: 600px;
+    margin: 0;
+  }
+
+  .section-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: gap var(--transition-fast);
+    white-space: nowrap;
+  }
+
+  .section-link:hover {
+    gap: var(--space-sm);
+    text-decoration: none;
+    color: var(--color-primary-dark);
+  }
+
+  .articles-grid {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  @media (min-width: 768px) {
+    .articles-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .articles-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

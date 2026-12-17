@@ -1,0 +1,247 @@
+---
+// Footer コンポーネント
+import { SITE_CONFIG } from '../config/site.config';
+
+const currentYear = new Date().getFullYear();
+
+const footerLinks = {
+  reviews: [
+    { href: '/articles/', label: '比較記事一覧' },
+    { href: '/articles/pollo-ai-review/', label: 'Pollo AI レビュー' },
+    { href: '/articles/kling-ai-review/', label: 'Kling AI レビュー' },
+    { href: '/articles/vidu-ai-review/', label: 'Vidu AI レビュー' },
+    { href: '/articles/runway-gen2-review/', label: 'Runway Gen-2 レビュー' },
+  ],
+  legal: [
+    { href: '/about/', label: '運営者情報' },
+    { href: '/privacy/', label: 'プライバシーポリシー' },
+    { href: '/disclaimer/', label: '免責事項・広告表記' },
+    { href: '/contact/', label: 'お問い合わせ' },
+    { href: '/sitemap.xml', label: 'サイトマップ' },
+  ],
+};
+---
+
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo" aria-label={`${SITE_CONFIG.name} - トップページへ`}>
+          <svg class="logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="url(#footer-logo-gradient)"/>
+            <path d="M8 16C8 11.5817 11.5817 8 16 8C20.4183 8 24 11.5817 24 16" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M16 8V24" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="4" fill="white"/>
+            <defs>
+              <linearGradient id="footer-logo-gradient" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4F46E5"/>
+                <stop offset="100%" stop-color="#8B5CF6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="logo-text">{SITE_CONFIG.name}</span>
+        </a>
+        <p class="footer-tagline">AI動画生成ツールの比較・検証メディア</p>
+        <p class="footer-desc">
+          主要なAI動画生成ツールを料金・機能・商用利用の観点から比較・整理し、目的に合ったツール選びをサポートする情報サイトです。
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="ツール別レビュー">
+        <h3 class="footer-heading">コンテンツ</h3>
+        <ul class="footer-list">
+          {footerLinks.reviews.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav class="footer-nav" aria-label="サイト情報・規約">
+        <h3 class="footer-heading">サイト情報</h3>
+        <ul class="footer-list">
+          {footerLinks.legal.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-disclosure" role="note" aria-label="広告表記および免責事項">
+      <div class="pr-banner footer-pr-banner">
+        <span class="pr-banner-badge">PR</span>
+        <span>{SITE_CONFIG.prDisclosureFull}</span>
+        <a href="/disclaimer/#affiliate">詳細を見る</a>
+      </div>
+      <p class="footer-disclaimer">{SITE_CONFIG.pricingDisclaimer}</p>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">&copy; {currentYear} {SITE_CONFIG.name}. All rights reserved.</p>
+      <div class="footer-legal-links">
+        <a href="/about/">運営者情報</a>
+        <a href="/privacy/">プライバシーポリシー</a>
+        <a href="/disclaimer/">免責事項</a>
+        <a href="/contact/">お問い合わせ</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-3xl) 0 var(--space-xl);
+    margin-top: auto;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    margin-bottom: var(--space-2xl);
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+  }
+
+  .footer-grid > * {
+    min-width: 0;
+  }
+
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    text-decoration: none;
+    color: var(--color-text);
+    margin-bottom: var(--space-sm);
+  }
+
+  .footer-logo:hover {
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .footer-logo .logo-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .footer-logo .logo-text {
+    font-size: var(--text-lg);
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .footer-tagline {
+    font-size: var(--text-sm);
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+  }
+
+  .footer-desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+    margin-bottom: 0;
+    max-width: 380px;
+  }
+
+  .footer-heading {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--color-text);
+    margin-bottom: var(--space-md);
+  }
+
+  .footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .footer-list a {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    transition: color var(--transition-fast);
+    text-decoration: none;
+  }
+
+  .footer-list a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .footer-disclosure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-lg) 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .footer-pr-banner {
+    background: var(--color-surface);
+  }
+
+  .footer-disclaimer {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: var(--leading-relaxed);
+  }
+
+  .footer-bottom {
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    align-items: center;
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  .footer-copyright {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .footer-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+  }
+
+  .footer-legal-links a {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+  }
+
+  .footer-legal-links a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+</style>

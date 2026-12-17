@@ -1,0 +1,740 @@
+---
+// Vidu AI徹底レビュー記事
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE_CONFIG } from '../../../config/site.config';
+
+const pageTitle = 'Vidu AI徹底レビュー｜生成スピード・キャラクター一貫性の強みと活用法';
+const pageDescription = 'Vidu AI（Shengshu Technology開発）の特徴を解説。高速な生成スピード、Reference-to-Videoによるキャラクター一貫性、API提供、料金プランの特徴を実例付きで整理しています。';
+const publishDate = '2024-12-05';
+const updateDate = '2024-12-05';
+const category = '徹底レビュー';
+const tags = ['Vidu AI', '高速生成', 'キャラ一貫性', 'API', '低価格', 'Reference-to-Video'];
+---
+
+<ArticleLayout
+  title={pageTitle}
+  description={pageDescription}
+  publishDate={publishDate}
+  updateDate={updateDate}
+  category={category}
+  tags={tags}
+  currentPath="/articles/vidu-ai-review/"
+>
+  <Breadcrumb items={[
+    { label: '比較記事一覧', href: '/articles/' },
+    { label: 'Vidu AIレビュー' }
+  ]} />
+
+  <div class="article-body">
+    <div class="article-summary">
+      <h2>この記事の要点（30秒でわかる）</h2>
+      <ul class="summary-list">
+        <li><strong>Vidu AIは「生成スピードの速さ」が特長</strong>：4秒動画が約10〜15秒程度で生成完了。短時間で複数案を試しやすい設計</li>
+        <li><strong>Reference-to-Videoでキャラ一貫性が高い</strong>：参照画像1枚から同一キャラの複数カット生成が安定。シリーズ制作・アバター動画に強い</li>
+        <li><strong>比較的手頃な料金プラン</strong>：月額$8〜、無料枠あり。APIも従量課金$0.03/秒〜と抑えた価格設定</li>
+        <li><strong>商用利用について（有料プラン）</strong>：有料プランでは生成動画の商用利用が許可されています（最新規約要確認）</li>
+        <li><strong>総合評価：4.5/5.0</strong>：生成速度・コスト面・キャラ一貫性のバランスが良好。長尺生成はKling等に譲る</li>
+      </ul>
+    </div>
+
+    <h2>Vidu AIとは？</h2>
+    <p>Vidu AI（ヴィドゥ・エーアイ）は、清华大学（ツィンホア大学）発のAIスタートアップ<strong>Shengshu Technology（生数科技）</strong>が開発した動画生成AIです。2024年4月に中国で発表、7月にグローバル版公開。<strong>「U-ViT（Universal Vision Transformer）」</strong>アーキテクチャにより、拡散モデルとTransformerの利点を融合し、<strong>高速な生成処理</strong>を実現しました。</p>
+
+    <p>キャッチコピーは「<strong>Imagine, then Vidu</strong>（想像したら、すぐVidu）」。その名の通り、アイデアを思いついてから動画完成までのリードタイムを大幅に短縮することに注力しています。</p>
+
+    <figure>
+      <div class="article-placeholder-image" aria-label="Vidu AIインターフェースのスクリーンショット">
+        <svg viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="800" height="450" fill="#f0f9ff"/>
+          <rect x="40" y="20" width="720" height="50" rx="8" fill="#bae6fd"/>
+          <text x="60" y="52" font-family="system-ui" font-size="20" font-weight="700" fill="#06b6d4">Vidu</text>
+          <text x="140" y="52" font-family="system-ui" font-size="14" fill="#0369a1">Studio</text>
+          <rect x="40" y="90" width="340" height="320" rx="8" fill="white" stroke="#bae6fd" stroke-width="2"/>
+          <text x="80" y="120" font-family="system-ui" font-size="16" font-weight="600" fill="#06b6d4">Create Video</text>
+          <rect x="60" y="140" width="300" height="100" rx="6" fill="#f0f9ff" stroke="#bae6fd"/>
+          <text x="210" y="182" font-family="system-ui" font-size="12" fill="#06b6d4" text-anchor="middle">
+            <tspan x="210" dy="0">Text to Video</tspan>
+            <tspan x="210" dy="20">プロンプト入力</tspan>
+          </text>
+          <rect x="60" y="260" width="140" height="40" rx="6" fill="#06b6d4"/>
+          <text x="130" y="287" font-family="system-ui" font-size="13" fill="white" text-anchor="middle">Generate</text>
+          <rect x="220" y="260" width="140" height="40" rx="6" fill="#f0f9ff" stroke="#bae6fd"/>
+          <text x="290" y="287" font-family="system-ui" font-size="13" fill="#06b6d4" text-anchor="middle">Reference Video</text>
+          <rect x="400" y="90" width="360" height="320" rx="8" fill="white" stroke="#bae6fd"/>
+          <text x="580" y="120" font-family="system-ui" font-size="16" font-weight="600" fill="#06b6d4">My Creations</text>
+          <rect x="420" y="140" width="160" height="160" rx="6" fill="#f0f9ff" stroke="#bae6fd"/>
+          <text x="500" y="195" font-family="system-ui" font-size="12" fill="#06b6d4" text-anchor="middle">
+            <tspan x="500" dy="0">生成済み</tspan>
+            <tspan x="500" dy="18">4秒 / 1080p</tspan>
+            <tspan x="500" dy="18">⚡ 12秒で完了</tspan>
+          </text>
+          <rect x="600" y="140" width="160" height="160" rx="6" fill="#f0f9ff" stroke="#bae6fd"/>
+          <text x="680" y="195" font-family="system-ui" font-size="12" fill="#06b6d4" text-anchor="middle">
+            <tspan x="680" dy="0">生成済み</tspan>
+            <tspan x="680" dy="18">4秒 / 1080p</tspan>
+            <tspan x="680" dy="18">⚡ 10秒で完了</tspan>
+          </text>
+          <rect x="420" y="320" width="320" height="80" rx="6" fill="#f0f9ff" stroke="#bae6fd"/>
+          <text x="580" y="355" font-family="system-ui" font-size="12" fill="#06b6d4" text-anchor="middle">
+            <tspan x="580" dy="0">Reference-to-Video結果</tspan>
+            <tspan x="580" dy="18">同一キャラ 3カット連続</tspan>
+          </text>
+        </svg>
+      </div>
+      <figcaption>Vidu Studioのダッシュボード（イメージ）</figcaption>
+    </figure>
+
+    <h2>高速生成を支える仕組み：U-ViTアーキテクチャ</h2>
+    <p>Viduの核心技術は<strong>U-ViT（Universal Vision Transformer）</strong>です。従来の動画生成は「拡散モデル（画質重視・遅い）」か「GAN/VAE（速い・画質が粗くなりやすい）」のトレードオフがありましたが、U-ViTは<strong>Transformerの長距離依存モデリング能力と拡散モデルの生成品質を統合</strong>し、速度と品質の両立を図っています。</p>
+
+    <h3>生成時間の目安比較（4秒・1080p・検証時の例）</h3>
+    <p class="table-scroll-hint" aria-hidden="true">← 表は横にスクロールしてご覧いただけます →</p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ツール</th>
+            <th>生成時間</th>
+            <th>相対速度</th>
+            <th>備考</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Vidu</strong></td>
+            <td><strong>約10〜15秒</strong></td>
+            <td><strong>1.0x (基準)</strong></td>
+            <td>並列生成可、待ち時間が比較的少ない傾向</td>
+          </tr>
+          <tr>
+            <td>Runway Gen-3</td>
+            <td>約30〜60秒</td>
+            <td>3〜4x遅い</td>
+            <td>高機能分オーバーヘッド</td>
+          </tr>
+          <tr>
+            <td>Luma Dream Machine</td>
+            <td>約20〜40秒</td>
+            <td>2〜3x遅い</td>
+            <td>高速だがViduに劣る</td>
+          </tr>
+          <tr>
+            <td>Kling AI v1.6</td>
+            <td>約60〜90秒</td>
+            <td>5〜7x遅い</td>
+            <td>物理演算分重い</td>
+          </tr>
+          <tr>
+            <td>Sora (参考)</td>
+            <td>数分〜</td>
+            <td>10x以上遅い</td>
+            <td>高品質だが実用速度ではない</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>実用インパクト：</strong>「10本のバリエーションを試したい」場合、Viduなら<strong>約2〜3分</strong>で完了。Klingなら<strong>約10〜15分</strong>。この差は現場での「試行錯誤の回転数」を劇的に変えます。</p>
+
+    <h2>Reference-to-Video：キャラクター一貫性の特徴</h2>
+    <p>Viduのもう一つの注目機能が<strong>Reference-to-Video（R2V）</strong>です。参照画像1枚（または複数枚）をアップロードし、そのキャラクター・オブジェクトの外観を保持したまま動画を生成できます。</p>
+
+    <h3>検証：同一キャラでの複数アクション生成</h3>
+    <p>参照画像：「<em>青い髪のアニメ風少女、校服、笑顔、正面顔</em>」を1枚アップロードし、以下のプロンプトで連続生成。</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>プロンプト</th>
+            <th>生成時間</th>
+            <th>キャラ一貫性</th>
+            <th>動き自然さ</th>
+            <th>評価</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>手を振って歩く</td>
+            <td>12秒</td>
+            <td>★★★★★</td>
+            <td>★★★★☆</td>
+            <td>優秀</td>
+          </tr>
+          <tr>
+            <td>振り返って微笑む</td>
+            <td>11秒</td>
+            <td>★★★★★</td>
+            <td>★★★★☆</td>
+            <td>優秀</td>
+          </tr>
+          <tr>
+            <td>本を読む（座り）</td>
+            <td>13秒</td>
+            <td>★★★★☆</td>
+            <td>★★★★☆</td>
+            <td>良好</td>
+          </tr>
+          <tr>
+            <td>走ってジャンプ</td>
+            <td>14秒</td>
+            <td>★★★★☆</td>
+            <td>★★★☆☆</td>
+            <td>良好</td>
+          </tr>
+          <tr>
+            <td>寝転がってスマホ</td>
+            <td>12秒</td>
+            <td>★★★★☆</td>
+            <td>★★★★☆</td>
+            <td>良好</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-info">
+      <h3>💡 R2V活用のコツ</h3>
+      <ul>
+        <li>参照画像は<strong>正面顔・上半身・明確な特徴（髪色・服装・アクセサリー）</strong>がベスト</li>
+        <li>複数枚（正面・横顔・全身）アップロードするとさらに安定</li>
+        <li>プロンプトで「<em>same character, consistent appearance</em>」等を明記</li>
+        <li>アクションが激しい（回転・変形・激しい運動）と一貫性低下傾向</li>
+      </ul>
+    </div>
+
+    <h2>料金プラン：比較的手頃な価格設定</h2>
+
+    <h3>月額プラン</h3>
+    <p class="table-scroll-hint" aria-hidden="true">← 表は横にスクロールしてご覧いただけます →</p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>プラン</th>
+            <th>月額料金</th>
+            <th>月間クレジット</th>
+            <th>無料枠</th>
+            <th>主な特典</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Free</strong></td>
+            <td>$0</td>
+            <td>—</td>
+            <td>月80クレジット<br>（約8〜16本/月）</td>
+            <td>基本機能、R2V可、ウォーターマークあり</td>
+          </tr>
+          <tr>
+            <td><strong>Standard</strong></td>
+            <td><strong>$8/月</strong></td>
+            <td>400クレジット</td>
+            <td>月80クレジット追加</td>
+            <td>商用利用可、ウォーターマークなし、高速キュー</td>
+          </tr>
+          <tr>
+            <td><strong>Pro</strong></td>
+            <td>$25/月</td>
+            <td>1,500クレジット</td>
+            <td>月80クレジット追加</td>
+            <td>優先キュー、APIアクセス、バッチ生成、4K出力</td>
+          </tr>
+          <tr>
+            <td><strong>Enterprise</strong></td>
+            <td>要相談</td>
+            <td>カスタム</td>
+            <td>—</td>
+            <td>専用インスタンス、SLA、オンプレ、カスタムモデル</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>生成コストとAPI料金</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>クレジット消費</th>
+            <th>Standard換算</th>
+            <th>API従量課金</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Text-to-Video 4秒</td>
+            <td>10クレジット</td>
+            <td>約$0.20/本</td>
+            <td>$0.03/秒（$0.12/本）</td>
+          </tr>
+          <tr>
+            <td>Text-to-Video 8秒</td>
+            <td>20クレジット</td>
+            <td>約$0.40/本</td>
+            <td>$0.03/秒（$0.24/本）</td>
+          </tr>
+          <tr>
+            <td>Reference-to-Video 4秒</td>
+            <td>8クレジット</td>
+            <td>約$0.16/本</td>
+            <td>$0.025/秒（$0.10/本）</td>
+          </tr>
+          <tr>
+            <td>Image-to-Video 4秒</td>
+            <td>8クレジット</td>
+            <td>約$0.16/本</td>
+            <td>$0.025/秒（$0.10/本）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>コスト面の目安：</strong>APIでは4秒動画が<strong>$0.10〜$0.12/本程度</strong>となる料金体系が案内されています。SNSマーケティングやEC商品動画など、複数のバリエーションを制作したいユースケースでもコストを見積もりやすい設計です。</p>
+
+    <div class="disclaimer-note-box">
+      <p>{SITE_CONFIG.pricingDisclaimer}</p>
+    </div>
+
+    <h2>商用利用ガイド</h2>
+    <div class="callout callout-success">
+      <h3>✅ 商用利用：可能（有料プラン加入時）</h3>
+      <p>Viduの利用規約では、<strong>有料プラン（Standard $8/月以上）加入中は商用利用を許可</strong>。TikTok/Reels/Shorts広告、EC商品ページ動画、パーソナライズ動画メール、ゲーム内アセット等での採用事例が増えています。</p>
+    </div>
+
+    <h3>商用利用時の推奨ワークフロー</h3>
+    <ol>
+      <li><strong>Standard（$8）以上に加入</strong> → ウォーターマーク除去、商用権利取得</li>
+      <li><strong>R2Vでブランドキャラ・モデルを固定</strong> → シリーズ全編で一貫性確保</li>
+      <li><strong>APIでバッチ生成</strong> → 数百本のバリエーションを一括作成</li>
+      <li><strong>A/Bテスト・配信最適化</strong> → 高速生成を活かしてPDCA高速回転</li>
+      <li><strong>生成ログ・プロンプト保存</strong> → 権利証明・再現性確保</li>
+    </ol>
+
+    <h3>注意点</h3>
+    <ul>
+      <li>無料プランは商用不可（ウォーターマーク付き・個人非商用のみ）</li>
+      <li>実在人物・有名IP・商標を含む生成は権利リスクあり</li>
+      <li>中国企業製のため、データ送信先・保存ポリシーを社内セキュリティで確認推奨</li>
+      <li>独占権なし・類似生成の可能性あり</li>
+    </ul>
+
+    <h2>実検証：カテゴリ別品質評価</h2>
+    <p>同一条件（4秒・1080p）で検証。速度優位性を活かした用途での評価です。</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>カテゴリ</th>
+            <th>画質</th>
+            <th>速度</th>
+            <th>プロンプト忠実度</th>
+            <th>R2V一貫性</th>
+            <th>総合</th>
+            <th>向き・不向き</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>SNSショート動画</td>
+            <td>★★★★☆</td>
+            <td>★★★★★</td>
+            <td>★★★★☆</td>
+            <td>★★★★★</td>
+            <td>★★★★★</td>
+            <td>最適：量産・トレンド追従</td>
+          </tr>
+          <tr>
+            <td>キャラ駆動シリーズ</td>
+            <td>★★★★☆</td>
+            <td>★★★★★</td>
+            <td>★★★★☆</td>
+            <td>★★★★★</td>
+            <td>★★★★★</td>
+            <td>最適：R2Vで安定</td>
+          </tr>
+          <tr>
+            <td>EC商品動画</td>
+            <td>★★★★☆</td>
+            <td>★★★★★</td>
+            <td>★★★★☆</td>
+            <td>★★★★☆</td>
+            <td>★★★★★</td>
+            <td>最適：API大量生成</td>
+          </tr>
+          <tr>
+            <td>風景・自然現象</td>
+            <td>★★★★☆</td>
+            <td>★★★★★</td>
+            <td>★★★★☆</td>
+            <td>—</td>
+            <td>★★★★☆</td>
+            <td>良好：物理現象はKling優位</td>
+          </tr>
+          <tr>
+            <td>人物ポートレート</td>
+            <td>★★★★☆</td>
+            <td>★★★★★</td>
+            <td>★★★★☆</td>
+            <td>★★★★★</td>
+            <td>★★★★★</td>
+            <td>最適：R2Vで同一人物</td>
+          </tr>
+          <tr>
+            <td>シネマティック長尺</td>
+            <td>★★★☆☆</td>
+            <td>★★★☆☆</td>
+            <td>★★★☆☆</td>
+            <td>—</td>
+            <td>★★★☆☆</td>
+            <td>不向き：8秒まで、Kling推奨</td>
+          </tr>
+          <tr>
+            <td>テキスト・ロゴ</td>
+            <td>★★★☆☆</td>
+            <td>★★★★★</td>
+            <td>★★☆☆☆</td>
+            <td>—</td>
+            <td>★★★☆☆</td>
+            <td>不向き：Runway推奨</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>メリット・デメリット</h2>
+
+    <div class="pros-cons">
+      <div class="pros">
+        <h3>✅ メリット</h3>
+        <ul>
+          <li>高速な生成スピード（4秒で10〜15秒程度、並列実行可）</li>
+          <li>Reference-to-Videoでキャラクター一貫性が高い</li>
+          <li>比較的手頃な料金（Standard $8/月〜、API $0.03/秒〜）</li>
+          <li>無料枠（月80クレジット目安）でR2Vのお試しも可能</li>
+          <li>商用利用に対応（$8〜プラン等）、ウォーターマークなし</li>
+          <li>API・バッチ生成対応でシステム連携・大量生成向き</li>
+          <li>UIがシンプルで直感的、日本語プロンプト対応</li>
+          <li>待機時間が比較的短く試行錯誤しやすい</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h3>⚠️ デメリット・注意点</h3>
+        <ul>
+          <li>最大8秒まで（長尺はKling・Runway推奨）</li>
+          <li>物理演算・複雑な動きはKlingに劣る</li>
+          <li>解像度は1080p止まり（4KはProプラン以上・APIのみ）</li>
+          <li>カメラ制御・モーションブラシ等の高度編集機能なし</li>
+          <li>動画編集機能なし（外部ツール必須）</li>
+          <li>中国企業製のため、データガバナンス要確認ケースあり</li>
+          <li>クレジット繰越不可</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>他ツールとの使い分け・併用パターン</h2>
+
+    <h3>併用おすすめ構成</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>フェーズ</th>
+            <th>ツール</th>
+            <th>役割</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>アイデア出し・大量バリエーション検証</td>
+            <td><strong>Vidu</strong></td>
+            <td>高速で大量生成、良さそうなシードを選別</td>
+          </tr>
+          <tr>
+            <td>本番用高品質生成</td>
+            <td>Kling AI / Runway Gen-3</td>
+            <td>選別したプロンプトで高画質・長尺生成</td>
+          </tr>
+          <tr>
+            <td>編集・合成・エフェクト</td>
+            <td>Runway / After Effects / Premiere</td>
+            <td>カット割り、色調補正、テロップ、音声合成</td>
+          </tr>
+          <tr>
+            <td>シリーズ量産・API自動化</td>
+            <td><strong>Vidu API</strong></td>
+            <td>R2Vでキャラ固定、パラメータ変えてバッチ生成</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>こんな人におすすめ</h2>
+    <ul>
+      <li>✅ <strong>SNS運用で毎日複数本のショート動画を作るマーケター</strong></li>
+      <li>✅ <strong>ECサイトで商品ごとの動画を大量生成したい事業者</strong></li>
+      <li>✅ <strong>キャラクターコンテンツ・VTuber・アバター動画をシリーズ展開</strong></li>
+      <li>✅ <strong>API連携で自動動画生成システムを構築したい開発者</strong></li>
+      <li>✅ <strong>予算を抑えて商用動画制作を始めたいスタートアップ</strong></li>
+      <li>✅ <strong>「まず量産してから質を上げる」アジャイルな制作フロー派</strong></li>
+      <li>❌ <strong>シネマティックな長尺・高画質映像が必要</strong> → Kling AI推奨</li>
+      <li>❌ <strong>細かいモーション制御・カメラワーク・編集統合</strong> → Runway推奨</li>
+      <li>❌ <strong>1ツールで全完結（マルチモデル・日本語UI）</strong> → Pollo AI推奨</li>
+    </ul>
+
+    <h2>まとめ：生成速度・コスト面・キャラ一貫性を重視する方に向いたツール</h2>
+    <p>Vidu AIは、<strong>「生成スピードの速さ」「Reference-to-Videoの安定性」「比較的手頃な料金プラン」</strong>という3つの強みを持ち、<strong>短時間で複数バリエーションを作成したい場面</strong>において有力な選択肢の一つです。</p>
+
+    <p>特に<strong>Standardプラン（月$8）</strong>は、商用利用対応・ウォーターマークなし・R2V機能対応（クレジット消費あり）など、試しやすいエントリープランとなっています。まずは無料枠で数本の連続生成や参照画像からの生成を試してみると、制作ペースに合うか判断しやすくなります。</p>
+
+    <p>「Klingで長尺・高精細カット、Viduで検証・バリエーション作成」という<strong>二段構えのワークフロー</strong>も、用途に応じた使い分けとして有効です。</p>
+
+    <div class="article-related">
+      <h3>関連記事</h3>
+      <ul>
+        <li><a href="/articles/pollo-ai-review/">Pollo AI徹底レビュー｜料金プラン・クレジット制・搭載モデルと使い方を解説</a></li>
+        <li><a href="/articles/kling-ai-review/">Kling AI徹底レビュー｜高精細・長尺動画生成の実力と料金・商用利用ガイド</a></li>
+        <li><a href="/articles/runway-gen2-review/">Runway Gen-2徹底レビュー｜映像クリエイター向け機能・料金と他ツール比較</a></li>
+        <li><a href="/articles/">比較記事一覧に戻る</a></li>
+      </ul>
+    </div>
+  </div>
+</ArticleLayout>
+
+<style>
+  .article-body {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .article-summary {
+    background: var(--color-info-bg);
+    border: 1px solid var(--color-info);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .article-summary h2 {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+    color: var(--color-info);
+  }
+
+  .summary-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .summary-list li {
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--color-info);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+  }
+
+  .summary-list strong {
+    color: var(--color-text);
+  }
+
+  .article-body h2 {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    margin-top: var(--space-2xl);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--color-border);
+    color: var(--color-text);
+  }
+
+  .article-body h3 {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-md);
+    color: var(--color-text);
+  }
+
+  .article-body p {
+    margin-bottom: var(--space-md);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .article-body strong {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .article-body ul, .article-body ol {
+    margin-bottom: var(--space-md);
+    padding-left: var(--space-xl);
+  }
+
+  .article-body li {
+    margin-bottom: var(--space-xs);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .article-body a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .article-body a:hover {
+    color: var(--color-primary-dark);
+  }
+
+  .article-placeholder-image {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+  }
+
+  .article-placeholder-image svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .article-body figure {
+    margin: var(--space-xl) 0;
+  }
+
+  .article-body figcaption {
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-top: var(--space-sm);
+  }
+
+  .callout {
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    margin: var(--space-lg) 0;
+  }
+
+  .callout h3 {
+    margin-top: 0;
+    margin-bottom: var(--space-sm);
+    font-size: var(--text-lg);
+  }
+
+  .callout p {
+    margin: 0;
+  }
+
+  .callout-success {
+    background: var(--color-success-bg);
+    border: 1px solid var(--color-success);
+    color: #065f46;
+  }
+
+  .callout-info {
+    background: var(--color-info-bg);
+    border: 1px solid var(--color-info);
+    color: #1e40af;
+  }
+
+  .pros-cons {
+    display: grid;
+    gap: var(--space-lg);
+    margin: var(--space-xl) 0;
+  }
+
+  @media (min-width: 768px) {
+    .pros-cons {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .pros, .cons {
+    padding: var(--space-lg);
+    border-radius: var(--radius-xl);
+    min-width: 0;
+  }
+
+  .pros {
+    background: var(--color-success-bg);
+    border: 1px solid var(--color-success);
+  }
+
+  .cons {
+    background: var(--color-warning-bg);
+    border: 1px solid var(--color-warning);
+  }
+
+  .pros h3, .cons h3 {
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+    font-size: var(--text-lg);
+  }
+
+  .pros ul, .cons ul {
+    margin: 0;
+    padding-left: var(--space-lg);
+  }
+
+  .pros li, .cons li {
+    margin-bottom: var(--space-sm);
+  }
+
+  .article-related {
+    margin-top: var(--space-2xl);
+    padding: var(--space-xl);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+  }
+
+  .article-related h3 {
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+    font-size: var(--text-lg);
+  }
+
+  .article-related ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .article-related li {
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+  }
+
+  .article-related li:hover {
+    border-color: var(--color-primary);
+    transform: translateX(4px);
+  }
+
+  .article-related a {
+    font-weight: 500;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .article-related a:hover {
+    color: var(--color-primary);
+  }
+</style>

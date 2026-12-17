@@ -1,0 +1,184 @@
+---
+// プライバシーポリシーページ
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE_CONFIG } from '../../config/site.config';
+
+const pageTitle = 'プライバシーポリシー';
+const pageDescription =
+  'AI動画ラボのプライバシーポリシー。個人情報の利用目的、第三者提供、アクセス解析ツール・アフィリエイトプログラムにおけるCookie利用について定めています。';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: `${SITE_CONFIG.url}/privacy/`,
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.url,
+  },
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  structuredData={structuredData}
+  currentPath="/privacy/"
+>
+  <div class="legal-page">
+    <div class="container">
+      <Breadcrumb items={[{ label: 'プライバシーポリシー' }]} />
+    </div>
+
+    <header class="page-header">
+      <div class="container">
+        <h1 class="page-title">プライバシーポリシー</h1>
+        <p class="page-description">
+          {SITE_CONFIG.name}（以下「当サイト」といいます）は、利用者の個人情報の保護を重要な責務と認識し、個人情報の保護に関する法律（個人情報保護法）その他の関係法令を遵守のうえ、以下のとおりプライバシーポリシーを定めます。
+        </p>
+      </div>
+    </header>
+
+    <div class="container legal-container">
+      <section class="legal-section">
+        <h2>1. 個人情報の利用目的</h2>
+        <p>当サイトでは、お問い合わせフォーム等を通じてお名前やメールアドレスなどの個人情報をご提供いただく場合があります。取得した個人情報は、以下の目的のために利用し、ご本人の同意なく目的外に利用いたしません。</p>
+        <ul>
+          <li>お問い合わせやご連絡に対する回答・必要な情報のご案内のため</li>
+          <li>記事内容の修正依頼、権利侵害に関する申し立てへの確認・対応のため</li>
+          <li>不正アクセスやスパム行為等の防止およびセキュリティ確保のため</li>
+          <li>サイト運営・コンテンツ品質の改善のため</li>
+        </ul>
+      </section>
+
+      <section class="legal-section">
+        <h2>2. 個人情報の第三者提供</h2>
+        <p>当サイトは、個人情報保護法その他の法令に基づく場合を除き、ご本人の事前の同意なく個人情報を第三者に開示・提供いたしません。</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>3. アクセス解析ツールについて</h2>
+        <p>当サイトでは、サイトの利用状況の把握および利便性向上のため、Google LLCが提供するアクセス解析ツール（Google Analytics等）を利用する場合があります。これらのツールはトラフィックデータの収集のためにCookieを使用していますが、データは匿名で収集されており、個人を特定するものではありません。</p>
+        <p>Cookieを無効にすることでデータ収集を拒否することが可能です。お使いのブラウザ設定よりCookieの無効化を行ってください。Googleによるデータ収集・処理の仕組みについては、Google社のポリシーと規約をご参照ください。</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>4. アフィリエイトプログラム・広告配信について</h2>
+        <p>当サイトは、A8.net等のアフィリエイトサービスプロバイダ（ASP）および各サービスの提携プログラムを利用したアフィリエイト広告を掲載しています。</p>
+        <p>読者が記事内の広告リンクをクリックし、外部サービスへ遷移して登録・購入等を行った場合、成果測定のためにASPや広告主・第三者配信事業者がCookieや識別情報を使用することがあります。この情報には氏名・住所・電話番号・メールアドレス等の個人を特定できる情報は含まれません。</p>
+        <p>広告表示に関する基本方針は<a href="/disclaimer/#affiliate">免責事項・広告表記ページ</a>をあわせてご確認ください。</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>5. 個人情報の開示・訂正・削除等のご請求</h2>
+        <p>ご本人から個人情報の開示、訂正、追加、削除、利用停止等のご希望があった場合には、ご本人であることを確認させていただいたうえで、法令に基づき速やかに対応いたします。ご希望の際は<a href="/contact/">お問い合わせページ</a>よりご連絡ください。</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>6. 免責事項および外部リンク</h2>
+        <p>当サイトからリンクやバナーなどによって外部サイトへ移動された場合、移動先サイトで提供される情報・サービスおよび個人情報の取り扱いについて、当サイトは一切の責任を負いません。詳細は<a href="/disclaimer/">免責事項ページ</a>をご確認ください。</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>7. プライバシーポリシーの変更</h2>
+        <p>当サイトは、法令の改正や運営方針の見直し等に伴い、本ポリシーの内容を予告なく改定することがあります。変更後のプライバシーポリシーは、本ページに掲載した時点から効力を生じるものとします。</p>
+        <p class="legal-dates">
+          制定日：2024年12月1日<br />
+          運営主体：{SITE_CONFIG.author}
+        </p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal-page {
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-3xl);
+  }
+
+  .page-header {
+    padding: var(--space-2xl) 0 var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .page-title {
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    margin-bottom: var(--space-sm);
+    color: var(--color-text);
+  }
+
+  .page-description {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    max-width: 760px;
+    margin: 0;
+  }
+
+  .legal-container {
+    max-width: 820px;
+  }
+
+  .legal-section {
+    padding: var(--space-xl);
+    margin-bottom: var(--space-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+  }
+
+  .legal-section h2 {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-xs);
+    border-bottom: 2px solid var(--color-border);
+    color: var(--color-text);
+  }
+
+  .legal-section p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .legal-section p:last-child {
+    margin-bottom: 0;
+  }
+
+  .legal-section ul {
+    margin-left: var(--space-lg);
+    margin-bottom: var(--space-md);
+  }
+
+  .legal-section li {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-xs);
+  }
+
+  .legal-section a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .legal-dates {
+    margin-top: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+
+  @media (max-width: 640px) {
+    .legal-section {
+      padding: var(--space-lg);
+    }
+  }
+</style>

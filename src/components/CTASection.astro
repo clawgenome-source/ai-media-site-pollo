@@ -1,0 +1,211 @@
+---
+// CTAセクションコンポーネント
+interface Props {
+  title?: string;
+  description?: string;
+  primaryText?: string;
+  primaryHref?: string;
+  secondaryText?: string;
+  secondaryHref?: string;
+  variant?: 'primary' | 'secondary' | 'minimal';
+}
+
+const {
+  title = '目的に合うAI動画ツールを見つけよう',
+  description = '比較データと詳細レビューをもとに、用途や予算に合うツール選びをサポートします。',
+  primaryText = '比較一覧を見る',
+  primaryHref = '/articles/',
+  secondaryText = 'レビュー記事を読む',
+  secondaryHref = '/articles/',
+  variant = 'primary',
+} = Astro.props;
+---
+
+<section class={`cta-section cta-${variant}`} aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-content">
+      <h2 id="cta-title" class="cta-title">{title}</h2>
+      <p class="cta-description">{description}</p>
+      <div class="cta-actions">
+        <a href={primaryHref} class="btn btn-primary btn-lg">{primaryText}</a>
+        <a href={secondaryHref} class="btn btn-outline btn-lg">{secondaryText}</a>
+      </div>
+    </div>
+
+    {variant === 'primary' && (
+      <div class="cta-visual" aria-hidden="true">
+        <div class="visual-stats">
+          <div class="stat-item">
+            <span class="stat-value">4選</span>
+            <span class="stat-label">主要比較対象</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">5項目</span>
+            <span class="stat-label">比較観点</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">無料枠</span>
+            <span class="stat-label">比較情報を掲載</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">随時</span>
+            <span class="stat-label">情報を見直し</span>
+          </div>
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .cta-section {
+    padding: var(--space-3xl) 0;
+  }
+
+  .cta-primary {
+    background: var(--gradient-hero);
+    color: var(--color-text-inverse);
+  }
+
+  .cta-secondary {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .cta-minimal {
+    background: var(--color-bg);
+  }
+
+  .cta-section .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-xl);
+  }
+
+  @media (min-width: 768px) {
+    .cta-section .container {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  .cta-content {
+    max-width: 560px;
+  }
+
+  .cta-title {
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: var(--space-md);
+    color: inherit;
+  }
+
+  .cta-primary .cta-title,
+  .cta-primary .cta-description {
+    color: var(--color-text-inverse);
+  }
+
+  .cta-description {
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-lg);
+    color: var(--color-text-secondary);
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 768px) {
+    .cta-actions {
+      justify-content: flex-start;
+    }
+  }
+
+  .cta-primary .btn-primary {
+    background: var(--color-text-inverse);
+    color: var(--color-primary);
+    border: 2px solid var(--color-text-inverse);
+  }
+
+  .cta-primary .btn-primary:hover {
+    background: transparent;
+    color: var(--color-text-inverse);
+    border-color: var(--color-text-inverse);
+  }
+
+  .cta-primary .btn-outline {
+    border-color: var(--color-text-inverse);
+    color: var(--color-text-inverse);
+  }
+
+  .cta-primary .btn-outline:hover {
+    background: var(--color-text-inverse);
+    color: var(--color-primary);
+  }
+
+  /* ビジュアル統計 */
+  .cta-visual {
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .visual-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 640px) {
+    .visual-stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .stat-item {
+    padding: var(--space-lg);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-xl);
+    text-align: center;
+    backdrop-filter: blur(8px);
+    transition: transform var(--transition-normal);
+  }
+
+  .stat-item:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .stat-value {
+    display: block;
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: var(--space-xs);
+    color: var(--color-text-inverse);
+  }
+
+  .stat-label {
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  @media (max-width: 480px) {
+    .stat-item {
+      padding: var(--space-md);
+    }
+
+    .stat-value {
+      font-size: var(--text-2xl);
+    }
+  }
+</style>

@@ -1,0 +1,208 @@
+---
+// 免責事項・広告表記ページ
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE_CONFIG } from '../../config/site.config';
+
+const pageTitle = '免責事項・広告表記';
+const pageDescription =
+  'AI動画ラボの免責事項、景品表示法（ステマ規制）に基づくアフィリエイト広告表記、料金・仕様変更および商用利用に関する注意点を掲載しています。';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: `${SITE_CONFIG.url}/disclaimer/`,
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.url,
+  },
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  structuredData={structuredData}
+  currentPath="/disclaimer/"
+>
+  <div class="legal-page">
+    <div class="container">
+      <Breadcrumb items={[{ label: '免責事項・広告表記' }]} />
+    </div>
+
+    <header class="page-header">
+      <div class="container">
+        <h1 class="page-title">免責事項・広告表記</h1>
+        <p class="page-description">
+          {SITE_CONFIG.name}をご利用いただく際の免責事項、ならびにアフィリエイトプログラム参加・広告表示に関する方針を定めています。
+        </p>
+      </div>
+    </header>
+
+    <div class="container legal-container">
+      <section class="legal-section legal-highlight" id="affiliate">
+        <h2>1. 広告・アフィリエイト表記（PRについて）</h2>
+        <p>
+          当サイトは、A8.net等のアフィリエイトサービスプロバイダ（ASP）および各AIツール提供元が実施するアフィリエイトプログラムに参加しています。
+        </p>
+        <p>
+          当サイトの記事・比較表・リンクには<strong>アフィリエイト広告（PR）が含まれており</strong>、掲載リンク経由で読者が外部サービスへの登録や有料プランの契約等を行った場合、当サイト運営者に紹介報酬が支払われることがあります。
+        </p>
+        <ul>
+          <li>記事上部およびフッター等の視認可能な位置に「PR」「アフィリエイト広告を利用しています」等の表記を行っています。</li>
+          <li>各ツールの紹介にあたっては、機能や料金だけでなく注意点・デメリットもあわせて掲載し、読者が判断しやすい情報整理を心がけています。</li>
+          <li>サービスのご契約やご利用に関する最終的なご判断は、必ず読者ご自身の責任にてお願いいたします。</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" id="accuracy">
+        <h2>2. 料金・クレジット仕様・掲載情報の正確性について</h2>
+        <p>
+          当サイトに掲載しているAI動画生成ツールの料金プラン、クレジット消費数、無料枠の有無、キャンペーン条件、対応機能、利用規約等は、記事執筆・確認時点の情報をもとに整理しています。
+        </p>
+        <p>
+          AI関連サービスは更新頻度が高く、価格改定・仕様変更・無料枠の縮小や終了が予告なく行われる場合があります。<strong>ご利用・ご契約の際は、最新情報を必ず各サービスの公式サイトおよび利用規約にてご確認ください。</strong>
+        </p>
+      </section>
+
+      <section class="legal-section" id="generation-quality">
+        <h2>3. 生成品質・出力結果の非保証</h2>
+        <p>
+          AI動画生成ツールは入力プロンプト・選択モデル・バージョン・サーバー状況などにより出力結果が毎回変動する性質を持ちます。当サイトに記載している生成時間、評価、挙動の解説は検証・確認時の傾向や一例であり、すべての環境で同一の結果が得られることを保証するものではありません。
+        </p>
+      </section>
+
+      <section class="legal-section" id="commercial-use">
+        <h2>4. 商用利用・著作権・権利関係について</h2>
+        <p>
+          生成した動画の商用利用可否、権利帰属、禁止事項等は、各サービス提供元が定める最新の利用規約が優先されます。当サイトの解説は一般的な整理を目的とした参考情報であり、法的助言を行うものではありません。
+        </p>
+        <p>
+          商用案件やクライアントワークでのご利用にあたっては、各サービスの利用規約原文をご確認のうえ、実在人物の肖像権、既存キャラクターや商標・著作権等の侵害リスクについて、必要に応じて専門家にご相談いただき、利用者自身の責任でご判断ください。
+        </p>
+      </section>
+
+      <section class="legal-section" id="external-links">
+        <h2>5. 外部リンクおよび第三者サービスに関する免責</h2>
+        <p>
+          当サイトからリンクやバナー等を通じて移動された外部ウェブサイトおよび第三者サービスの内容、安全性、合法性、継続性について、当サイトは一切の責任を負いません。リンク先サービスのご利用に伴うトラブルや損害についても責任を負いかねます。
+        </p>
+      </section>
+
+      <section class="legal-section" id="damages">
+        <h2>6. 損害等の責任制限</h2>
+        <p>
+          当サイトの掲載情報の利用、または利用できなかったことにより生じた直接的・間接的・派生的損害（逸失利益、業務の中断、データの消失等を含む）について、当サイト運営者は法令上許される範囲において一切の責任を負いません。
+        </p>
+      </section>
+
+      <section class="legal-section" id="changes">
+        <h2>7. 掲載内容の変更・中断・終了</h2>
+        <p>
+          当サイトは、掲載内容・構成・URL・提供内容を、事前の予告なく変更、追加、削除、中断または終了する場合があります。これにより利用者に生じた不利益や損害についても責任を負いかねます。
+        </p>
+        <p class="legal-dates">
+          最終確認・改定日：2024年12月10日<br />
+          お問い合わせは<a href="/contact/">お問い合わせページ</a>よりご連絡ください。
+        </p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal-page {
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-3xl);
+  }
+
+  .page-header {
+    padding: var(--space-2xl) 0 var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .page-title {
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    margin-bottom: var(--space-sm);
+    color: var(--color-text);
+  }
+
+  .page-description {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    max-width: 760px;
+    margin: 0;
+  }
+
+  .legal-container {
+    max-width: 820px;
+  }
+
+  .legal-section {
+    padding: var(--space-xl);
+    margin-bottom: var(--space-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+  }
+
+  .legal-highlight {
+    border-color: var(--color-primary-light);
+    background: var(--color-info-bg);
+  }
+
+  .legal-section h2 {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-xs);
+    border-bottom: 2px solid var(--color-border);
+    color: var(--color-text);
+  }
+
+  .legal-section p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .legal-section p:last-child {
+    margin-bottom: 0;
+  }
+
+  .legal-section ul {
+    margin-left: var(--space-lg);
+    margin-bottom: 0;
+  }
+
+  .legal-section li {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-xs);
+  }
+
+  .legal-section a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .legal-dates {
+    margin-top: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+
+  @media (max-width: 640px) {
+    .legal-section {
+      padding: var(--space-lg);
+    }
+  }
+</style>

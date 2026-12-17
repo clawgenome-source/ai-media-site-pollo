@@ -1,0 +1,187 @@
+---
+// お問い合わせページ（Googleフォーム差し込み対応）
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE_CONFIG } from '../../config/site.config';
+
+const pageTitle = 'お問い合わせ';
+const pageDescription =
+  'AI動画ラボへのお問い合わせページ。記事内容の修正依頼、権利に関するご連絡、広告掲載・提携のご相談は専用のお問い合わせフォームよりお送りください。';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: `${SITE_CONFIG.url}/contact/`,
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.url,
+  },
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  structuredData={structuredData}
+  currentPath="/contact/"
+>
+  <div class="contact-page">
+    <div class="container">
+      <Breadcrumb items={[{ label: 'お問い合わせ' }]} />
+    </div>
+
+    <header class="page-header">
+      <div class="container">
+        <h1 class="page-title">お問い合わせ</h1>
+        <p class="page-description">
+          {SITE_CONFIG.name}へのご連絡は、下記のお問い合わせフォーム（Googleフォーム）より受け付けております。
+        </p>
+      </div>
+    </header>
+
+    <div class="container contact-container">
+      <section class="contact-card" aria-labelledby="contact-form-heading">
+        <h2 id="contact-form-heading">専用お問い合わせフォーム</h2>
+        <p class="contact-lead">
+          以下のボタンよりGoogleフォームへ移動し、必要事項をご入力のうえ送信してください。通常、3営業日以内を目安に内容を確認し、必要に応じてご返信いたします。
+        </p>
+
+        <div class="contact-cta-wrap">
+          <a
+            href={SITE_CONFIG.contactFormUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-lg contact-cta-btn"
+          >
+            お問い合わせフォームを開く（外部フォーム）
+          </a>
+        </div>
+
+        <div class="contact-topics">
+          <h3>主なお問い合わせ内容</h3>
+          <ul>
+            <li>掲載記事の内容に関する修正依頼・誤記のご指摘（対象記事のURLと該当箇所をお知らせください）</li>
+            <li>著作権・商標権・肖像権等の権利に関するご連絡</li>
+            <li>AI動画生成ツールに関する情報提供やレビューのご要望</li>
+            <li>広告掲載・PR・業務提携に関するご相談</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="contact-notes-card" aria-labelledby="contact-notes-heading">
+        <h2 id="contact-notes-heading">お問い合わせにあたってのご注意</h2>
+        <ul>
+          <li>個人情報の取り扱いについては、<a href="/privacy/">プライバシーポリシー</a>をご確認ください。</li>
+          <li>各AIツールのアカウント不具合・課金トラブル・個別サポートについては、各サービスの公式サポート窓口へ直接お問い合わせください。</li>
+          <li>内容によっては返信までに数日お時間をいただく場合や、お答えできかねる場合がございます。</li>
+          <li>営業・勧誘・スパム目的の送信はご遠慮ください。</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .contact-page {
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-3xl);
+  }
+
+  .page-header {
+    padding: var(--space-2xl) 0 var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .page-title {
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    margin-bottom: var(--space-sm);
+    color: var(--color-text);
+  }
+
+  .page-description {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    max-width: 720px;
+    margin: 0;
+  }
+
+  .contact-container {
+    max-width: 780px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  .contact-card,
+  .contact-notes-card {
+    padding: var(--space-xl);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+  }
+
+  .contact-card h2,
+  .contact-notes-card h2 {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-xs);
+    border-bottom: 2px solid var(--color-primary);
+    color: var(--color-text);
+  }
+
+  .contact-lead {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-lg);
+  }
+
+  .contact-cta-wrap {
+    margin: var(--space-xl) 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .contact-cta-btn {
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .contact-topics h3 {
+    font-size: var(--text-base);
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+    color: var(--color-text);
+  }
+
+  .contact-topics ul,
+  .contact-notes-card ul {
+    margin-left: var(--space-lg);
+    margin-bottom: 0;
+  }
+
+  .contact-topics li,
+  .contact-notes-card li {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-xs);
+  }
+
+  .contact-notes-card a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    .contact-card,
+    .contact-notes-card {
+      padding: var(--space-lg);
+    }
+  }
+</style>

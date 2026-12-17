@@ -1,0 +1,628 @@
+---
+// クイック診断ガイドコンポーネント
+interface Props {
+  questions?: Array<{
+    id: string;
+    question: string;
+    options: Array<{ value: string; label: string; tools: string[] }>;
+  }>;
+  results?: Record<string, { title: string; description: string; tools: string[]; ctaText: string; ctaHref: string }>;
+}
+
+const {
+  questions = [
+    {
+      id: 'purpose',
+      question: '動画生成の主な目的は？',
+      options: [
+        { value: 'sns', label: 'SNS・ショート動画（TikTok/Reels/Shorts）', tools: ['Pollo AI', 'Vidu'] },
+        { value: 'marketing', label: 'マーケティング・広告動画', tools: ['Pollo AI', 'Kling AI', 'Runway Gen-2'] },
+        { value: 'creative', label: 'クリエイティブ・アート作品', tools: ['Kling AI', 'Runway Gen-2'] },
+        { value: 'business', label: 'ビジネス・プレゼン資料', tools: ['Pollo AI', 'Vidu'] },
+      ],
+    },
+    {
+      id: 'quality',
+      question: '求める画質・クオリティは？',
+      options: [
+        { value: 'high', label: '高画質・シネマティック重視（1080p〜4K）', tools: ['Kling AI', 'Runway Gen-2'] },
+        { value: 'balanced', label: '実用十分・コスパ重視（1080p）', tools: ['Pollo AI', 'Vidu'] },
+        { value: 'speed', label: 'スピード重視・素早く複数生成', tools: ['Vidu', 'Pollo AI'] },
+      ],
+    },
+    {
+      id: 'length',
+      question: '生成したい動画の長さは？',
+      options: [
+        { value: 'short', label: '短尺（〜10秒）ショート動画向け', tools: ['Vidu', 'Pollo AI', 'Runway Gen-2'] },
+        { value: 'medium', label: '中尺（10〜30秒）通常の動画', tools: ['Pollo AI', 'Kling AI'] },
+        { value: 'long', label: '長尺（30秒〜2分）ストーリーテリング', tools: ['Kling AI'] },
+      ],
+    },
+    {
+      id: 'budget',
+      question: '予算・料金プランの希望は？',
+      options: [
+        { value: 'free', label: '無料で試したい・まずは無料枠で', tools: ['Pollo AI', 'Kling AI', 'Vidu', 'Runway Gen-2'] },
+        { value: 'low', label: '月額〜$10程度の低コスト', tools: ['Vidu', 'Pollo AI'] },
+        { value: 'standard', label: '月額$15〜30で本格運用', tools: ['Pollo AI', 'Kling AI', 'Runway Gen-2'] },
+        { value: 'pro', label: '予算不問・プロ機能が必要', tools: ['Runway Gen-2', 'Kling AI'] },
+      ],
+    },
+    {
+      id: 'skill',
+      question: '動画編集・AIツールの経験は？',
+      options: [
+        { value: 'beginner', label: '初心者・直感的なUIがいい', tools: ['Pollo AI', 'Vidu'] },
+        { value: 'intermediate', label: 'ある程度経験あり・機能も使いたい', tools: ['Pollo AI', 'Kling AI'] },
+        { value: 'advanced', label: '上級者・高度な制御・編集統合が必要', tools: ['Runway Gen-2', 'Kling AI'] },
+      ],
+    },
+  ],
+  results = {
+    sns: {
+      title: 'SNS・ショート動画特化タイプ',
+      description: '短尺でテンポよく、トレンドに合わせた動画を量産したいあなたには、生成スピードと手軽さを両立したツールが最適です。',
+      tools: ['Pollo AI', 'Vidu'],
+      ctaText: 'Pollo AIのレビューを見る',
+      ctaHref: '/articles/pollo-ai-review/',
+    },
+    marketing: {
+      title: 'マーケティング・ビジネス活用タイプ',
+      description: '商用利用前提で、ブランドイメージに合う高品質な動画を効率よく作りたい方には、バランスの良いツールがおすすめ。',
+      tools: ['Pollo AI', 'Kling AI'],
+      ctaText: 'Kling AIのレビューを見る',
+      ctaHref: '/articles/kling-ai-review/',
+    },
+    creative: {
+      title: 'クリエイティブ・プロ制作タイプ',
+      description: '表現の幅を広げ、細部までこだわった映像作品を作りたい方には、高度な制御機能と高画質を備えたツールが最適。',
+      tools: ['Kling AI', 'Runway Gen-2'],
+      ctaText: 'Runway Gen-2のレビューを見る',
+      ctaHref: '/articles/runway-gen2-review/',
+    },
+    speed: {
+      title: 'スピード・複数生成タイプ',
+      description: 'アイデアをすぐに形にし、複数のバリエーションを試したい方には、生成スピードに定評のあるツールが候補になります。',
+      tools: ['Vidu', 'Pollo AI'],
+      ctaText: 'Vidu AIのレビューを見る',
+      ctaHref: '/articles/vidu-ai-review/',
+    },
+    balanced: {
+      title: 'バランス重視・コスパタイプ',
+      description: '画質・速度・価格のバランスが良く、幅広い用途に対応できるオールラウンダーを求める方に。',
+      tools: ['Pollo AI'],
+      ctaText: 'Pollo AIのレビューを見る',
+      ctaHref: '/articles/pollo-ai-review/',
+    },
+    high: {
+      title: '高画質・シネマティック重視タイプ',
+      description: '映像の細部や自然な動きを重視する方には、物理演算ベースの高精細生成に対応したツールが有力な候補になります。',
+      tools: ['Kling AI', 'Runway Gen-2'],
+      ctaText: 'Kling AIのレビューを見る',
+      ctaHref: '/articles/kling-ai-review/',
+    },
+    default: {
+      title: 'まずは無料枠で試すのがおすすめ',
+      description: '各ツールで無料プランや無料枠が用意されている場合があります（最新条件は公式サイト要確認）。用途に合わせて比較し、相性の良いものを見つけてください。',
+      tools: ['Pollo AI', 'Kling AI', 'Vidu', 'Runway Gen-2'],
+      ctaText: '比較一覧を見る',
+      ctaHref: '/articles/',
+    },
+  },
+} = Astro.props;
+---
+
+<section class="diagnosis-section" aria-labelledby="diagnosis-title">
+  <div class="container">
+    <header class="section-header">
+      <h2 id="diagnosis-title" class="section-title-text">目的別クイック診断</h2>
+      <p class="section-subtitle">5つの質問に答えるだけで、あなたに最適なAI動画生成ツールがわかります。所要時間約30秒。</p>
+    </header>
+
+    <div class="diagnosis-container">
+      <form id="diagnosis-form" class="diagnosis-form" novalidate>
+        <div class="diagnosis-progress" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax={questions.length} aria-label="診断進捗">
+          <div class="progress-bar">
+            <div class="progress-bar-fill" id="progress-bar-fill"></div>
+          </div>
+          <span class="progress-text" id="progress-text">質問 1 / {questions.length}</span>
+        </div>
+
+        <div class="diagnosis-questions" id="diagnosis-questions">
+          {questions.map((q, index) => (
+            <fieldset class={`question-step ${index === 0 ? 'active' : ''}`} data-step={index} data-question-id={q.id} aria-labelledby={`q-${q.id}-label`}>
+              <legend id={`q-${q.id}-label`} class="question-text">
+                <span class="question-number">Q{index + 1}</span>
+                {q.question}
+              </legend>
+              <div class="options-grid" role="radiogroup" aria-label={q.question}>
+                {q.options.map((opt, optIndex) => (
+                  <label class="option-card" data-value={opt.value}>
+                    <input
+                      type="radio"
+                      name={q.id}
+                      value={opt.value}
+                      class="option-input"
+                      aria-label={opt.label}
+                    />
+                    <span class="option-label">{opt.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+        </div>
+
+        <div class="diagnosis-navigation">
+          <button type="button" class="btn btn-outline btn-prev" id="btn-prev" disabled>戻る</button>
+          <button type="button" class="btn btn-primary btn-next" id="btn-next">次へ</button>
+          <button type="submit" class="btn btn-primary btn-submit" id="btn-submit" style="display: none;">診断結果を見る</button>
+        </div>
+      </form>
+
+      <div class="diagnosis-result" id="diagnosis-result" hidden>
+        <div class="result-card animate-slide-up">
+          <div class="result-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="30" stroke="url(#resultGradient)" stroke-width="4"/>
+              <path d="M20 32l8 8 16-16" stroke="url(#resultGradient)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="resultGradient" x1="0" y1="0" x2="64" y2="64">
+                  <stop offset="0%" stop-color="#4F46E5"/>
+                  <stop offset="100%" stop-color="#8B5CF6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3 class="result-title" id="result-title"></h3>
+          <p class="result-description" id="result-description"></p>
+          <div class="result-tools" id="result-tools" aria-label="おすすめツール"></div>
+          <div class="result-actions">
+            <a id="result-cta-primary" class="btn btn-primary btn-lg" href="/articles/">詳細を見る</a>
+            <button type="button" class="btn btn-outline btn-lg" id="btn-retry">もう一度診断する</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="diagnosis-note">
+      <p>※ この診断は一般的な傾向に基づく目安です。実際の使用感は個人の好みやプロジェクト要件により異なります。詳細な比較は<a href="/articles/">比較記事一覧</a>をご覧ください。</p>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ results, questions }}>
+  (function () {
+    const form = document.getElementById('diagnosis-form');
+    if (!form) return;
+    const questionEls = form.querySelectorAll('.question-step');
+    const progressFill = document.getElementById('progress-bar-fill');
+    const progressText = document.getElementById('progress-text');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnSubmit = document.getElementById('btn-submit');
+    const resultDiv = document.getElementById('diagnosis-result');
+    const resultTitle = document.getElementById('result-title');
+    const resultDescription = document.getElementById('result-description');
+    const resultTools = document.getElementById('result-tools');
+    const resultCtaPrimary = document.getElementById('result-cta-primary');
+    const btnRetry = document.getElementById('btn-retry');
+
+    let currentStep = 0;
+    const answers = {};
+
+    function updateProgress() {
+      const progress = ((currentStep + 1) / questionEls.length) * 100;
+      if (progressFill) progressFill.style.width = `${progress}%`;
+      if (progressText) progressText.textContent = `質問 ${currentStep + 1} / ${questionEls.length}`;
+      const progressContainer = progressFill?.closest('[role="progressbar"]');
+      if (progressContainer) progressContainer.setAttribute('aria-valuenow', String(currentStep + 1));
+    }
+
+    function updateNavigation() {
+      if (btnPrev) btnPrev.disabled = currentStep === 0;
+      if (btnNext) btnNext.style.display = currentStep === questionEls.length - 1 ? 'none' : 'inline-flex';
+      if (btnSubmit) btnSubmit.style.display = currentStep === questionEls.length - 1 ? 'inline-flex' : 'none';
+    }
+
+    function showStep(step) {
+      questionEls.forEach((q, i) => {
+        q.classList.toggle('active', i === step);
+      });
+      currentStep = step;
+      updateProgress();
+      updateNavigation();
+    }
+
+    function collectAnswers() {
+      questionEls.forEach((q) => {
+        const qId = q.getAttribute('data-question-id');
+        const selected = q.querySelector('input[type="radio"]:checked');
+        if (qId && selected) {
+          answers[qId] = selected.value;
+        }
+      });
+    }
+
+    function calculateResult() {
+      const toolScores = {};
+      questions.forEach((q) => {
+        const selectedVal = answers[q.id];
+        const matched = q.options.find((opt) => opt.value === selectedVal);
+        if (matched) {
+          matched.tools.forEach((t) => {
+            toolScores[t] = (toolScores[t] || 0) + 1;
+          });
+        }
+      });
+
+      const sortedTools = Object.entries(toolScores)
+        .sort((a, b) => b[1] - a[1])
+        .map(([tool]) => tool);
+
+      const topTool = sortedTools[0];
+      let resultKey = 'default';
+      if (topTool === 'Vidu') resultKey = 'speed';
+      else if (topTool === 'Kling AI') resultKey = answers.purpose === 'creative' ? 'creative' : 'high';
+      else if (topTool === 'Runway Gen-2') resultKey = 'creative';
+      else if (topTool === 'Pollo AI') {
+        if (answers.purpose === 'sns') resultKey = 'sns';
+        else if (answers.purpose === 'marketing' || answers.purpose === 'business') resultKey = 'marketing';
+        else resultKey = 'balanced';
+      }
+
+      return results[resultKey] || results.default;
+    }
+
+    function showResult(result) {
+      form.hidden = true;
+      if (resultDiv) resultDiv.hidden = false;
+      if (resultTitle) resultTitle.textContent = result.title;
+      if (resultDescription) resultDescription.textContent = result.description;
+
+      if (resultTools) {
+        resultTools.innerHTML = '';
+        result.tools.forEach((tool) => {
+          const tag = document.createElement('span');
+          tag.className = 'result-tool-tag';
+          tag.textContent = tool;
+          resultTools.appendChild(tag);
+        });
+      }
+
+      if (resultCtaPrimary) {
+        resultCtaPrimary.textContent = result.ctaText;
+        resultCtaPrimary.href = result.ctaHref;
+      }
+    }
+
+    function resetDiagnosis() {
+      form.hidden = false;
+      if (resultDiv) resultDiv.hidden = true;
+      form.reset();
+      Object.keys(answers).forEach((k) => delete answers[k]);
+      showStep(0);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      collectAnswers();
+      showResult(calculateResult());
+    });
+
+    btnNext?.addEventListener('click', () => {
+      const currentQuestion = questionEls[currentStep];
+      const selected = currentQuestion?.querySelector('input[type="radio"]:checked');
+      if (!selected) {
+        if (currentQuestion) {
+          currentQuestion.style.animation = 'shake 0.4s ease';
+          setTimeout(() => {
+            currentQuestion.style.animation = '';
+          }, 400);
+        }
+        return;
+      }
+      collectAnswers();
+      if (currentStep < questionEls.length - 1) {
+        showStep(currentStep + 1);
+      }
+    });
+
+    btnPrev?.addEventListener('click', () => {
+      if (currentStep > 0) {
+        showStep(currentStep - 1);
+      }
+    });
+
+    btnRetry?.addEventListener('click', resetDiagnosis);
+
+    form.querySelectorAll('.option-input').forEach((input) => {
+      input.addEventListener('change', () => {
+        collectAnswers();
+        if (currentStep < questionEls.length - 1) {
+          setTimeout(() => {
+            if (currentStep < questionEls.length - 1) {
+              showStep(currentStep + 1);
+            }
+          }, 150);
+        }
+      });
+    });
+
+    showStep(0);
+
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+        20%, 40%, 60%, 80% { transform: translateX(4px); }
+      }
+    `;
+    document.head.appendChild(style);
+  })();
+</script>
+
+<style>
+  .diagnosis-section {
+    padding: var(--space-3xl) 0;
+    background: var(--color-bg-alt);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--space-2xl);
+  }
+
+  .section-title-text {
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    margin-bottom: var(--space-sm);
+    color: var(--color-text);
+  }
+
+  .section-subtitle {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .diagnosis-container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* 進捗バー */
+  .diagnosis-progress {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+    padding: 0 var(--space-md);
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    width: 20%;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    transition: width var(--transition-normal);
+  }
+
+  .progress-text {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+    min-width: 100px;
+    text-align: right;
+  }
+
+  /* 質問ステップ */
+  .diagnosis-questions {
+    position: relative;
+    min-height: 200px;
+  }
+
+  .question-step {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    border: none;
+    padding: 0;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(20px);
+    transition: all var(--transition-normal);
+    pointer-events: none;
+  }
+
+  .question-step.active {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .question-text {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: var(--space-lg);
+    line-height: var(--leading-tight);
+  }
+
+  .question-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 640px) {
+    .options-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .option-card {
+    display: flex;
+    align-items: center;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-align: left;
+  }
+
+  .option-card:hover {
+    border-color: var(--color-primary-light);
+    background: var(--color-info-bg);
+  }
+
+  .option-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .option-input:checked + .option-label {
+    color: var(--color-primary);
+  }
+
+  .option-input:checked ~ .option-card,
+  .option-card:has(.option-input:checked) {
+    border-color: var(--color-primary);
+    background: var(--gradient-badge);
+    box-shadow: var(--shadow-md);
+  }
+
+  .option-label {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text);
+    line-height: var(--leading-relaxed);
+    cursor: pointer;
+  }
+
+  /* ナビゲーション */
+  .diagnosis-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* 結果表示 */
+  .diagnosis-result {
+    animation: fadeIn var(--transition-slow) ease;
+  }
+
+  .result-card {
+    text-align: center;
+    padding: var(--space-2xl);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .result-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--space-lg);
+  }
+
+  .result-title {
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    margin-bottom: var(--space-md);
+    color: var(--color-text);
+  }
+
+  .result-description {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-lg);
+    line-height: var(--leading-relaxed);
+  }
+
+  .result-tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+  }
+
+  .result-tool-tag {
+    padding: var(--space-sm) var(--space-md);
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+  }
+
+  /* 注意書き */
+  .diagnosis-note {
+    margin-top: var(--space-xl);
+    padding: var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+  }
+
+  .diagnosis-note p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .diagnosis-note a {
+    color: var(--color-primary);
+    font-weight: 500;
+  }
+</style>

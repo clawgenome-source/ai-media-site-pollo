@@ -1,0 +1,454 @@
+---
+// 比較テーブルコンポーネント
+import { SITE_CONFIG } from '../config/site.config';
+
+interface Props {
+  tools?: Array<{
+    name: string;
+    rank: number;
+    rating: number;
+    price: string;
+    freePlan: boolean;
+    maxLength: string;
+    resolution: string;
+    commercial: boolean;
+    strengths: string[];
+    reviewUrl: string;
+    officialUrl: string;
+    badge?: string;
+  }>;
+}
+
+function renderStars(rating: number): string {
+  const fullStars = Math.floor(rating);
+  const hasHalf = rating % 1 >= 0.5;
+  const emptyStars = 5 - fullStars - (hasHalf ? 1 : 0);
+
+  let stars = '★'.repeat(fullStars);
+  if (hasHalf) stars += '☆';
+  stars += '☆'.repeat(emptyStars);
+  return stars;
+}
+
+const {
+  tools = [
+    {
+      name: 'Pollo AI',
+      rank: 1,
+      rating: 4.8,
+      price: '月額 $15〜 / クレジット制',
+      freePlan: true,
+      maxLength: '10秒〜',
+      resolution: '1080p / 4K',
+      commercial: true,
+      strengths: ['直感的UI', '多モデル搭載', '日本語対応', '高コスパ'],
+      reviewUrl: '/articles/pollo-ai-review/',
+      officialUrl: 'https://pollo.ai',
+      badge: '注目',
+    },
+    {
+      name: 'Kling AI',
+      rank: 2,
+      rating: 4.6,
+      price: '月額 $10〜 / クレジット制',
+      freePlan: true,
+      maxLength: '10秒〜2分',
+      resolution: '1080p',
+      commercial: true,
+      strengths: ['高精細', '長尺対応', '物理演算', 'キャラ一貫性'],
+      reviewUrl: '/articles/kling-ai-review/',
+      officialUrl: 'https://klingai.com',
+      badge: '高画質',
+    },
+    {
+      name: 'Vidu',
+      rank: 3,
+      rating: 4.5,
+      price: '月額 $8〜 / クレジット制',
+      freePlan: true,
+      maxLength: '4秒〜8秒',
+      resolution: '1080p',
+      commercial: true,
+      strengths: ['生成高速', 'キャラ一貫性', 'API提供', '低価格'],
+      reviewUrl: '/articles/vidu-ai-review/',
+      officialUrl: 'https://vidu.studio',
+      badge: '高速',
+    },
+    {
+      name: 'Runway Gen-2',
+      rank: 4,
+      rating: 4.4,
+      price: '月額 $15〜 / クレジット制',
+      freePlan: true,
+      maxLength: '4秒〜16秒',
+      resolution: '1080p / 4K',
+      commercial: true,
+      strengths: ['プロ機能', 'モーションブラシ', 'インペインティング', '動画編集統合'],
+      reviewUrl: '/articles/runway-gen2-review/',
+      officialUrl: 'https://runwayml.com',
+      badge: 'プロ向け',
+    },
+  ],
+} = Astro.props;
+---
+
+<section class="comparison-section" aria-labelledby="comparison-title">
+  <div class="container">
+    <header class="section-header">
+      <h2 id="comparison-title" class="section-title-text">主要4ツール比較一覧</h2>
+      <p class="section-subtitle">料金・機能・商用利用の観点から比較。用途に合う候補選びの参考にご活用ください。</p>
+    </header>
+
+    <p class="table-scroll-hint" aria-hidden="true">← 表は横にスクロールしてご覧いただけます →</p>
+    <div class="table-wrapper">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th scope="col" class="col-rank">順位</th>
+            <th scope="col" class="col-tool">ツール名</th>
+            <th scope="col" class="col-rating">評価</th>
+            <th scope="col" class="col-price">料金プラン</th>
+            <th scope="col" class="col-free">無料プラン</th>
+            <th scope="col" class="col-length">最大長</th>
+            <th scope="col" class="col-resolution">解像度</th>
+            <th scope="col" class="col-commercial">商用利用</th>
+            <th scope="col" class="col-strengths">主な強み</th>
+            <th scope="col" class="col-action">詳細</th>
+          </tr>
+        </thead>
+        <tbody>
+          {tools.map((tool) => (
+            <tr class={tool.badge ? 'highlight-row' : ''}>
+              <td class="col-rank">
+                <span class={`rank-badge rank-${tool.rank}`}>{tool.rank}</span>
+              </td>
+              <td class="col-tool">
+                <div class="tool-info">
+                  <div class="tool-header">
+                    <span class="tool-name">{tool.name}</span>
+                    {tool.badge && <span class="tool-badge">{tool.badge}</span>}
+                  </div>
+                  <a href={tool.officialUrl} target="_blank" rel="noopener noreferrer" class="tool-official-link" aria-label={`${tool.name}の公式サイトへ`}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    公式サイト
+                  </a>
+                </div>
+              </td>
+              <td class="col-rating">
+                <div class="rating-display">
+                  <span class="stars" aria-hidden="true">{renderStars(tool.rating)}</span>
+                  <span class="rating-value">{tool.rating.toFixed(1)}</span>
+                  <span class="rating-max">/ 5.0</span>
+                </div>
+              </td>
+              <td class="col-price">{tool.price}</td>
+              <td class="col-free">
+                {tool.freePlan ? (
+                  <span class="status-badge status-yes">あり</span>
+                ) : (
+                  <span class="status-badge status-no">なし</span>
+                )}
+              </td>
+              <td class="col-length">{tool.maxLength}</td>
+              <td class="col-resolution">{tool.resolution}</td>
+              <td class="col-commercial">
+                {tool.commercial ? (
+                  <span class="status-badge status-yes">可</span>
+                ) : (
+                  <span class="status-badge status-no">不可</span>
+                )}
+              </td>
+              <td class="col-strengths">
+                <ul class="strengths-list">
+                  {tool.strengths.map((strength) => (
+                    <li>{strength}</li>
+                  ))}
+                </ul>
+              </td>
+              <td class="col-action">
+                <a href={tool.reviewUrl} class="btn btn-primary btn-sm btn-block">レビューを見る</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="comparison-legend">
+      <h3 class="legend-title">凡例・補足</h3>
+      <dl class="legend-list">
+        <dt>順位</dt>
+        <dd>当サイト独自の検証基準（画質・速度・使いやすさ・コスパ・商用利用）による総合評価</dd>
+        <dt>評価</dt>
+        <dd>5段階評価。実際に生成した動画品質、UI/UX、サポート体制を総合的に判定</dd>
+        <dt>料金プラン</dt>
+        <dd>月額最低料金〜。クレジット制の場合は消費クレジット数で変動します</dd>
+        <dt>無料プラン</dt>
+        <dd>無料で試せるかどうか。クレジット付与や機能制限版の有無</dd>
+        <dt>商用利用</dt>
+        <dd>生成動画の商用利用可否。プランや利用規約によって条件が異なる場合があります</dd>
+      </dl>
+      <p class="legend-note">{SITE_CONFIG.pricingDisclaimer}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .comparison-section {
+    padding: var(--space-3xl) 0;
+    background: var(--color-bg);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--space-2xl);
+  }
+
+  .section-title-text {
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    margin-bottom: var(--space-sm);
+    color: var(--color-text);
+  }
+
+  .section-subtitle {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    min-width: 800px;
+  }
+
+  .comparison-table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--color-surface);
+    border-bottom: 2px solid var(--color-border-strong);
+    padding: var(--space-md) var(--space-sm);
+    font-weight: 700;
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+    z-index: 1;
+  }
+
+  .comparison-table tbody tr {
+    border-bottom: 1px solid var(--color-border);
+    transition: background var(--transition-fast);
+  }
+
+  .comparison-table tbody tr:hover {
+    background: var(--color-bg-alt);
+  }
+
+  .comparison-table tbody tr.highlight-row {
+    background: linear-gradient(90deg, var(--gradient-badge) 0%, transparent 100%);
+  }
+
+  .comparison-table td {
+    padding: var(--space-md) var(--space-sm);
+    vertical-align: middle;
+  }
+
+  /* 順位 */
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    font-weight: 800;
+    font-size: var(--text-sm);
+    color: white;
+  }
+
+  .rank-1 { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); box-shadow: 0 4px 12px rgba(251, 191, 36, 0.4); }
+  .rank-2 { background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%); box-shadow: 0 4px 12px rgba(156, 163, 175, 0.4); }
+  .rank-3 { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); box-shadow: 0 4px 12px rgba(217, 119, 6, 0.4); }
+  .rank-4 { background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%); box-shadow: 0 4px 12px rgba(107, 114, 128, 0.4); }
+
+  /* ツール名 */
+  .tool-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .tool-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+  }
+
+  .tool-name {
+    font-weight: 700;
+    font-size: var(--text-base);
+    color: var(--color-text);
+  }
+
+  .tool-badge {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    background: var(--gradient-primary);
+    color: white;
+  }
+
+  .tool-official-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--text-xs);
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .tool-official-link:hover {
+    text-decoration: underline;
+    color: var(--color-primary-dark);
+  }
+
+  /* 評価 */
+  .rating-display {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .stars {
+    font-size: var(--text-sm);
+    color: #fbbf24;
+    letter-spacing: -1px;
+  }
+
+  .rating-value {
+    font-weight: 700;
+    font-size: var(--text-base);
+    color: var(--color-text);
+  }
+
+  .rating-max {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  /* ステータスバッジ */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    border-radius: var(--radius-full);
+  }
+
+  .status-yes {
+    background: var(--color-success-bg);
+    color: var(--color-success);
+  }
+
+  .status-no {
+    background: var(--color-error-bg);
+    color: var(--color-error);
+  }
+
+  /* 強みリスト */
+  .strengths-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .strengths-list li {
+    font-size: var(--text-xs);
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+  }
+
+  /* アクションボタン */
+  .col-action {
+    white-space: nowrap;
+  }
+
+  /* 凡例 */
+  .comparison-legend {
+    margin-top: var(--space-2xl);
+    padding: var(--space-xl);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+  }
+
+  .legend-title {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    margin-bottom: var(--space-lg);
+    color: var(--color-text);
+  }
+
+  .legend-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+  }
+
+  .legend-list dt {
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--space-xs);
+    font-size: var(--text-sm);
+  }
+
+  .legend-list dd {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin: 0;
+    line-height: var(--leading-relaxed);
+  }
+
+  .legend-note {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin: 0;
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* モバイル対応：表は横スクロールで視認性を確保 */
+  @media (max-width: 640px) {
+    .comparison-table {
+      min-width: 720px;
+      font-size: var(--text-xs);
+    }
+
+    .comparison-table thead th,
+    .comparison-table tbody td {
+      padding: 0.625rem 0.5rem;
+    }
+
+    .rank-badge {
+      width: 34px;
+      height: 34px;
+      font-size: var(--text-xs);
+    }
+  }
+</style>

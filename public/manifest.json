@@ -1,0 +1,21 @@
+{
+  "name": "AI動画ラボ",
+  "short_name": "AI動画ラボ",
+  "description": "AI動画生成ツールの比較・検証メディア。Pollo AI・Kling AI・Vidu・Runway Gen-2など主要ツールを実際に検証・比較。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["technology", "education", "productivity"],
+  "lang": "ja",
+  "dir": "ltr"
+}

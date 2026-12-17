@@ -1,0 +1,379 @@
+---
+// 運営者情報ページ
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE_CONFIG } from '../../config/site.config';
+
+const pageTitle = '運営者情報';
+const pageDescription =
+  'AI動画ラボの運営者情報、編集ポリシー、掲載基準、関連規約ページへの案内を掲載しています。透明性のあるメディア運営を心がけています。';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: '運営者情報',
+  description: pageDescription,
+  url: `${SITE_CONFIG.url}/about/`,
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.url,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_CONFIG.url}/favicon.svg`,
+    },
+  },
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  structuredData={structuredData}
+  currentPath="/about/"
+>
+  <div class="about-page">
+    <div class="container">
+      <Breadcrumb items={[{ label: '運営者情報' }]} />
+    </div>
+
+    <header class="page-header">
+      <div class="container">
+        <h1 class="page-title">運営者情報</h1>
+        <p class="page-description">
+          {SITE_CONFIG.name}の運営体制、編集ポリシー、掲載方針を公開しています。読者にとって分かりやすく透明性のある情報発信を心がけています。
+        </p>
+      </div>
+    </header>
+
+    <div class="container">
+      <section class="about-section" id="operator">
+        <h2>メディア・運営者情報</h2>
+        <dl class="operator-info">
+          <div class="info-row">
+            <dt>メディア名</dt>
+            <dd>{SITE_CONFIG.name}</dd>
+          </div>
+          <div class="info-row">
+            <dt>運営主体</dt>
+            <dd>{SITE_CONFIG.author}</dd>
+          </div>
+          <div class="info-row">
+            <dt>サイトURL</dt>
+            <dd><a href={SITE_CONFIG.url}>{SITE_CONFIG.url}</a></dd>
+          </div>
+          <div class="info-row">
+            <dt>開設時期</dt>
+            <dd>2024年12月</dd>
+          </div>
+          <div class="info-row">
+            <dt>主な掲載内容</dt>
+            <dd>AI動画生成ツールの料金プラン・機能・商用利用条件の比較および解説記事の発信</dd>
+          </div>
+          <div class="info-row">
+            <dt>お問い合わせ</dt>
+            <dd><a href="/contact/">お問い合わせページ（専用フォーム）</a>よりご連絡ください</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="about-section" id="policy">
+        <h2>編集ポリシー・検証方針</h2>
+        <div class="policy-grid">
+          <div class="policy-card">
+            <h3>目的とスタンス</h3>
+            <p>
+              急速に進化するAI動画生成ツールの中から、読者が自身の用途・予算・制作環境に合ったサービスを検討できるよう、客観的な比較情報と注意点を分かりやすく整理して発信しています。
+            </p>
+          </div>
+          <div class="policy-card">
+            <h3>編集方針</h3>
+            <ul>
+              <li><strong>一次情報・公式仕様の確認：</strong>料金・クレジット仕様・商用利用条件は公式サイトおよび利用規約を基準に整理</li>
+              <li><strong>メリット・デメリットの併記：</strong>利点だけでなく、制限事項や注意点もあわせて記載</li>
+              <li><strong>中立的な比較：</strong>用途ごとの向き・不向きを整理し、特定のツールを無理に断定しない</li>
+              <li><strong>継続的な見直し：</strong>料金改定や仕様変更に応じて記事内容を順次見直し</li>
+            </ul>
+          </div>
+          <div class="policy-card">
+            <h3>広告掲載・透明性</h3>
+            <p>
+              当サイトはアフィリエイト広告（PR）を利用しています。記事上部・フッターおよび<a href="/disclaimer/#affiliate">免責事項・広告表記ページ</a>にて広告掲載の旨を明示しています。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" id="legal-links">
+        <h2>関連ページのご案内</h2>
+        <div class="legal-nav-grid">
+          <a href="/privacy/" class="legal-nav-card">
+            <h3>プライバシーポリシー</h3>
+            <p>個人情報の取り扱い、アクセス解析、アフィリエイト計測におけるCookie利用について記載しています。</p>
+          </a>
+          <a href="/disclaimer/" class="legal-nav-card">
+            <h3>免責事項・広告表記</h3>
+            <p>ステマ規制に基づく広告表記、料金・仕様変更に関する免責、著作権・商用利用の注意点をまとめています。</p>
+          </a>
+          <a href="/contact/" class="legal-nav-card">
+            <h3>お問い合わせ</h3>
+            <p>記事内容の修正依頼、権利に関するご連絡、掲載・提携のご相談はこちらから受け付けています。</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="about-section" id="history">
+        <h2>更新履歴</h2>
+        <div class="history-list">
+          <article class="history-item">
+            <time dateTime="2024-12-10">2024年12月10日</time>
+            <div>
+              <h3>Pollo AI徹底レビュー公開</h3>
+              <p>マルチモデル搭載プラットフォームとしての料金・仕様・商用利用条件を整理</p>
+            </div>
+          </article>
+          <article class="history-item">
+            <time dateTime="2024-12-08">2024年12月8日</time>
+            <div>
+              <h3>Kling AI徹底レビュー公開</h3>
+              <p>v1.6の長尺生成・物理表現・キャラクター一貫性・料金体系を解説</p>
+            </div>
+          </article>
+          <article class="history-item">
+            <time dateTime="2024-12-05">2024年12月5日</time>
+            <div>
+              <h3>Vidu AI徹底レビュー公開</h3>
+              <p>高速生成・Reference-to-Video機能・料金およびAPI仕様を解説</p>
+            </div>
+          </article>
+          <article class="history-item">
+            <time dateTime="2024-12-03">2024年12月3日</time>
+            <div>
+              <h3>Runway Gen-2 / Gen-3 Alpha徹底レビュー公開</h3>
+              <p>制作者向けの制御機能・タイムライン統合環境を詳細解説</p>
+            </div>
+          </article>
+          <article class="history-item">
+            <time dateTime="2024-12-01">2024年12月1日</time>
+            <div>
+              <h3>AI動画ラボ サイト公開</h3>
+              <p>主要4ツールの比較一覧・目的別クイック診断を公開</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .about-page {
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-3xl);
+  }
+
+  .page-header {
+    padding: var(--space-2xl) 0 var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .page-title {
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    margin-bottom: var(--space-sm);
+    color: var(--color-text);
+  }
+
+  .page-description {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    max-width: 700px;
+    margin: 0;
+  }
+
+  .about-section {
+    margin-bottom: var(--space-3xl);
+    padding-bottom: var(--space-2xl);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .about-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .about-section h2 {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    margin-bottom: var(--space-xl);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--color-primary);
+    color: var(--color-text);
+  }
+
+  .operator-info {
+    display: grid;
+    gap: var(--space-md);
+    max-width: 720px;
+  }
+
+  .info-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    align-items: start;
+  }
+
+  .info-row dt {
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  .info-row dd {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .info-row a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+
+  .policy-grid {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  @media (min-width: 768px) {
+    .policy-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .policy-card {
+    padding: var(--space-xl);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    min-width: 0;
+  }
+
+  .policy-card h3 {
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+    font-size: var(--text-lg);
+    color: var(--color-text);
+  }
+
+  .policy-card p {
+    margin-bottom: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  .policy-card ul {
+    padding-left: var(--space-lg);
+    margin: 0;
+  }
+
+  .policy-card li {
+    margin-bottom: var(--space-sm);
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  .legal-nav-grid {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  @media (min-width: 768px) {
+    .legal-nav-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .legal-nav-card {
+    display: block;
+    padding: var(--space-xl);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    min-width: 0;
+  }
+
+  .legal-nav-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+
+  .legal-nav-card h3 {
+    margin: 0 0 var(--space-sm);
+    font-size: var(--text-lg);
+    color: var(--color-primary);
+  }
+
+  .legal-nav-card p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .history-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .history-item time {
+    font-weight: 600;
+    color: var(--color-primary);
+    white-space: nowrap;
+    font-size: var(--text-sm);
+  }
+
+  .history-item h3 {
+    margin: 0 0 var(--space-xs);
+    font-size: var(--text-base);
+    color: var(--color-text);
+  }
+
+  .history-item p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 640px) {
+    .info-row,
+    .history-item {
+      grid-template-columns: 1fr;
+      gap: var(--space-xs);
+    }
+  }
+</style>

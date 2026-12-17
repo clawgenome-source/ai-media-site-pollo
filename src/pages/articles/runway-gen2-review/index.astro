@@ -1,0 +1,800 @@
+---
+// Runway Gen-2徹底レビュー記事
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE_CONFIG } from '../../../config/site.config';
+
+const pageTitle = 'Runway Gen-2徹底レビュー｜映像クリエイター向け機能・料金と他ツール比較';
+const pageDescription = 'Runway Gen-2（Runway Gen-3 Alpha含む）の特徴を解説。モーションブラシ、インペインティング、カメラコントロール、ディレクター・モード、動画編集統合など制作向け機能と料金・商用利用の注意点を整理しています。';
+const publishDate = '2024-12-03';
+const updateDate = '2024-12-03';
+const category = '徹底レビュー';
+const tags = ['Runway Gen-2', 'Runway Gen-3', 'モーションブラシ', '動画編集', 'インペインティング', 'プロ向け', '商用利用'];
+---
+
+<ArticleLayout
+  title={pageTitle}
+  description={pageDescription}
+  publishDate={publishDate}
+  updateDate={updateDate}
+  category={category}
+  tags={tags}
+  currentPath="/articles/runway-gen2-review/"
+>
+  <Breadcrumb items={[
+    { label: '比較記事一覧', href: '/articles/' },
+    { label: 'Runway Gen-2レビュー' }
+  ]} />
+
+  <div class="article-body">
+    <div class="article-summary">
+      <h2>この記事の要点（30秒でわかる）</h2>
+      <ul class="summary-list">
+        <li><strong>Runwayは「生成＋編集」の統合環境</strong>：Gen-2/Gen-3 Alphaで生成 → そのままタイムライン編集・エフェクト・合成まで完結</li>
+        <li><strong>モーションブラシ・カメラコントロール・インペインティング</strong>：映像クリエイターが「制御したい」ポイントをピンポイントで操作可能</li>
+        <li><strong>Gen-3 Alphaで画質大幅向上</strong>：1080p/4K、高忠実度、物理演算改善。ただし最大16秒まで（Klingの2分に劣る）</li>
+        <li><strong>料金はクレジット制・月額$15〜</strong>：Standard $15（625クレジット）、Pro $35（2,250クレジット）、Unlimited $95。API別途</li>
+        <li><strong>総合評価：4.4/5.0</strong>：編集統合・制御機能が大きな強み。生成単体の長尺対応ではKlingに譲る面あり</li>
+      </ul>
+    </div>
+
+    <h2>Runwayとは？</h2>
+    <p>Runway（ランウェイ）は、<strong>「AIを活用した次世代の映像制作ツール」</strong>を掲げるニューヨーク発のスタートアップです。2018年創業、Stable Diffusionの共同開発元としても知られ、<strong>「生成AI×動画編集」のパイオニア</strong>として映像制作分野で広く利用されています。</p>
+
+    <p>最大の特徴は<strong>「生成」と「編集」がシームレスに統合されている点</strong>。他ツールが「動画生成専門」なのに対し、Runwayは生成した動画を即座にタイムラインに配置し、カット編集、色調補正、グリーンバック合成、テキスト・ロゴ挿入、音声同期まで<strong>ブラウザ上で完結</strong>できます。</p>
+
+    <figure>
+      <div class="article-placeholder-image" aria-label="Runwayダッシュボードのスクリーンショット">
+        <svg viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="800" height="450" fill="#0a0a0a"/>
+          <rect x="20" y="15" width="760" height="40" rx="6" fill="#1a1a1a"/>
+          <text x="40" y="42" font-family="system-ui" font-size="18" font-weight="700" fill="#fff">Runway</text>
+          <text x="140" y="42" font-family="system-ui" font-size="13" fill="#888">Gen-3 Alpha</text>
+          <!-- 左サイドバー -->
+          <rect x="20" y="70" width="220" height="350" rx="6" fill="#1a1a1a"/>
+          <text x="40" y="100" font-family="system-ui" font-size="14" font-weight="600" fill="#fff">Tools</text>
+          <rect x="30" y="115" width="200" height="35" rx="4" fill="#2a2a2a"/>
+          <text x="130" y="138" font-family="system-ui" font-size="12" fill="#fff" text-anchor="middle">Text/Image to Video</text>
+          <rect x="30" y="160" width="200" height="35" rx="4" fill="#2a2a2a"/>
+          <text x="130" y="183" font-family="system-ui" font-size="12" fill="#aaa" text-anchor="middle">Motion Brush</text>
+          <rect x="30" y="205" width="200" height="35" rx="4" fill="#2a2a2a"/>
+          <text x="130" y="228" font-family="system-ui" font-size="12" fill="#aaa" text-anchor="middle">Camera Control</text>
+          <rect x="30" y="250" width="200" height="35" rx="4" fill="#2a2a2a"/>
+          <text x="130" y="273" font-family="system-ui" font-size="12" fill="#aaa" text-anchor="middle">Inpainting</text>
+          <rect x="30" y="295" width="200" height="35" rx="4" fill="#2a2a2a"/>
+          <text x="130" y="318" font-family="system-ui" font-size="12" fill="#aaa" text-anchor="middle">Director Mode</text>
+          <rect x="30" y="340" width="200" height="35" rx="4" fill="#2a2a2a"/>
+          <text x="130" y="363" font-family="system-ui" font-size="12" fill="#aaa" text-anchor="middle">Lip Sync</text>
+          <rect x="30" y="385" width="200" height="35" rx="4" fill="#2a2a2a"/>
+          <text x="130" y="408" font-family="system-ui" font-size="12" fill="#aaa" text-anchor="middle">Editor (Timeline)</text>
+          <!-- 中央生成エリア -->
+          <rect x="260" y="70" width="520" height="280" rx="6" fill="#1a1a1a"/>
+          <text x="520" y="110" font-family="system-ui" font-size="16" font-weight="600" fill="#fff" text-anchor="middle">Gen-3 Alpha</text>
+          <rect x="300" y="130" width="440" height="100" rx="4" fill="#2a2a2a"/>
+          <text x="520" y="185" font-family="system-ui" font-size="13" fill="#888" text-anchor="middle">プロンプト入力・プリセット・設定</text>
+          <rect x="300" y="250" width="200" height="40" rx="4" fill="#3a7bd5"/>
+          <text x="400" y="277" font-family="system-ui" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">Generate (35 credits)</text>
+          <!-- 下部タイムライン -->
+          <rect x="260" y="370" width="520" height="50" rx="6" fill="#1a1a1a"/>
+          <text x="300" y="403" font-family="system-ui" font-size="13" fill="#888">Timeline: V1_001.mp4 | V1_002.mp4 | Audio | Text | Effects</text>
+        </svg>
+      </div>
+      <figcaption>Runway Gen-3 Alphaの統合ワークスペース（イメージ）</figcaption>
+    </figure>
+
+    <h2>Gen-2からGen-3 Alphaへの進化</h2>
+    <p>Runwayの動画生成モデルは急速に進化しています。本記事では最新の<strong>Gen-3 Alpha</strong>を中心に、Gen-2との違いも含めて解説します。</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>Gen-2</th>
+            <th>Gen-3 Alpha</th>
+            <th>進化ポイント</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>リリース</th>
+            <td>2023年6月</td>
+            <td>2024年6月</td>
+            <td>約1年で大幅刷新</td>
+          </tr>
+          <tr>
+            <th>最大解像度</th>
+            <td>720p</td>
+            <td><strong>1080p / 4K</strong></td>
+            <td>フルHD・4K対応で実用レベルに</td>
+          </tr>
+          <tr>
+            <th>最大長</th>
+            <td>4秒</td>
+            <td><strong>10秒（延長で16秒）</strong></td>
+            <td>4倍の長尺、延長機能でさらに伸長</td>
+          </tr>
+          <tr>
+            <th>画質・忠実度</th>
+            <td>★★★☆☆</td>
+            <td><strong>★★★★★</strong></td>
+            <td>テクスチャ・照明・物理が大幅改善</td>
+          </tr>
+          <tr>
+            <th>プロンプト理解</th>
+            <td>★★★☆☆</td>
+            <td><strong>★★★★★</strong></td>
+            <td>複雑な指示・カメラワーク指定に対応</td>
+          </tr>
+          <tr>
+            <th>制御機能</th>
+            <td>Motion Brush<br>Camera Control</td>
+            <td><strong>全機能強化＋<br>Director Mode・Act-One</strong></td>
+            <td>演技指導・表情制御等の新機能追加</td>
+          </tr>
+          <tr>
+            <th>生成速度</th>
+            <td>約30秒</td>
+            <td>約30〜60秒</td>
+            <td>高品質化でやや低下</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>重要：</strong>Gen-3 Alphaは「Alpha」表記ですが、実運用レベルで安定しています。Gen-2はレガシー扱いで、新規利用はGen-3 Alpha推奨です。</p>
+
+    <h2>プロ向け制御機能の詳細</h2>
+    <p>Runwayが他ツールと一線を画すのが、<strong>「映像クリエイターが現場で欲しい制御」</strong>をピンポイントで実装している点です。</p>
+
+    <h3>1. Motion Brush（モーションブラシ）</h3>
+    <p>静止画または動画の特定領域をブラシでなぞり、<strong>「ここをどう動かすか」を指定</strong>できる機能。Gen-3 Alphaで精度・追従性が大幅向上。</p>
+
+    <ul>
+      <li><strong>用途：</strong>人物の髪・服のみ動かす、背景は固定して前景のみ動かす、特定オブジェクトに動きを付与</li>
+      <li><strong>操作：</strong>ブラシサイズ・硬度調整、動きの方向・速度・強度をベクトルで指定</li>
+      <li><strong>検証結果：</strong>「風でスカートを揺らす」「煙のみ動かす」等で高精度。複雑な形状（レース・毛髪）は多少滲みあり</li>
+    </ul>
+
+    <h3>2. Camera Control（カメラコントロール）</h3>
+    <p>生成動画に<strong>バーチャルカメラワーク</strong>を適用。実写撮影と同じ感覚でカメラを動かせます。</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>カメラ操作</th>
+            <th>パラメータ</th>
+            <th>効果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pan（パン）</td>
+            <td>水平回転角度</td>
+            <td>左右にカメラを振る、追従ショット</td>
+          </tr>
+          <tr>
+            <td>Tilt（チルト）</td>
+            <td>垂直回転角度</td>
+            <td>見上げ・見下ろし、ドラマチックなアングル</td>
+          </tr>
+          <tr>
+            <td>Zoom（ズーム）</td>
+            <td>焦点距離変化</td>
+            <td>ドリーイン/アウト、衝撃的な寄り</td>
+          </tr>
+          <tr>
+            <td>Roll（ロール）</td>
+            <td>回転角度</td>
+            <td>傾斜・回転、不安定感の演出</td>
+          </tr>
+          <tr>
+            <td>Dolly（ドリー）</td>
+            <td>カメラ位置移動</td>
+            <td>前後左右移動、被写体への接近/離脱</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3. Inpainting（インペインティング）</h3>
+    <p>動画の特定領域をマスクし、<strong>「そこだけ書き換え/除去/置換」</strong>できる機能。グリーンバック不要で背景差し替え、不要物除去、オブジェクト置換が可能。</p>
+
+    <ul>
+      <li><strong>背景置換：</strong>人物を抽出 → 別背景に合成（エッジ処理自動）</li>
+      <li><strong>不要物除去：</strong>映り込んだ機材・人・ロゴを消去</li>
+      <li><strong>衣装・小道具変更：</strong>着ている服を別デザインに、持っている物を別物に</li>
+    </ul>
+
+    <h3>4. Director Mode（ディレクター・モード）</h3>
+    <p>Gen-3 Alpha新機能。<strong>「演技指導」のようにキャラクターの演技を制御</strong>します。</p>
+
+    <ul>
+      <li><strong>表情制御：</strong>喜怒哀楽・微細な表情変化をスライダー/プリセットで指定</li>
+      <li><strong>視線制御：</strong>カメラ目線、特定ポイント注視、視線逸らし等</li>
+      <li><strong>ポーズ・ジェスチャー：</strong>手の動き、姿勢、アクションのタイミング指定</li>
+      <li><strong>Act-One（ベータ）：</strong>実写映像の演技をアバターに転写（モーションキャプチャ代替）</li>
+    </ul>
+
+    <h3>5. Lip Sync（リップシンク）</h3>
+    <p>音声ファイルまたはテキスト読み上げ（TTS）から、<strong>キャラクターの口パクを自動生成</strong>。多言語対応、表情連動付き。</p>
+
+    <h2>料金プラン詳細</h2>
+    <p>Runwayはクレジット制＋機能グレード制のハイブリッド。Gen-3 Alpha使用にはStandard以上必須。</p>
+
+    <h3>月額プラン</h3>
+    <p class="table-scroll-hint" aria-hidden="true">← 表は横にスクロールしてご覧いただけます →</p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>プラン</th>
+            <th>月額料金</th>
+            <th>月間クレジット</th>
+            <th>Gen-3 Alpha</th>
+            <th>主な特典</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Basic (Free)</strong></td>
+            <td>$0</td>
+            <td>125クレジット/月</td>
+            <td>❌ (Gen-2のみ)</td>
+            <td>基本機能、ウォーターマーク、720p書き出し</td>
+          </tr>
+          <tr>
+            <td><strong>Standard</strong></td>
+            <td><strong>$15/月</strong></td>
+            <td>625クレジット</td>
+            <td>✅</td>
+            <td>商用利用可、4K書き出し、全制御機能、エディタ無制限</td>
+          </tr>
+          <tr>
+            <td><strong>Pro</strong></td>
+            <td>$35/月</td>
+            <td>2,250クレジット</td>
+            <td>✅</td>
+            <td>優先キュー、チーム共有（5名）、APIアクセス、カスタムボイス</td>
+          </tr>
+          <tr>
+            <td><strong>Unlimited</strong></td>
+            <td>$95/月</td>
+            <td>無制限（Gen-3は制限あり）</td>
+            <td>✅</td>
+            <td>無制限生成（公平利用ポリシー）、専用サポート、SSO</td>
+          </tr>
+          <tr>
+            <td><strong>Enterprise</strong></td>
+            <td>要相談</td>
+            <td>カスタム</td>
+            <td>✅</td>
+            <td>オンプレ、SLA、専用モデル、監査ログ、カスタム統合</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>クレジット消費目安（Gen-3 Alpha）</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>操作</th>
+            <th>消費クレジット</th>
+            <th>Standardで何回</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Text-to-Video 10秒</td>
+            <td>35クレジット</td>
+            <td>約17回</td>
+          </tr>
+          <tr>
+            <td>Image-to-Video 10秒</td>
+            <td>25クレジット</td>
+            <td>約25回</td>
+          </tr>
+          <tr>
+            <td>Video Extension +5秒</td>
+            <td>15クレジット</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Motion Brush適用</td>
+            <td>+10クレジット</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Camera Control適用</td>
+            <td>+5クレジット</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Inpainting 1回</td>
+            <td>20クレジット</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Lip Sync 10秒</td>
+            <td>10クレジット</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Director Mode 10秒</td>
+            <td>+15クレジット</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>コスパ視点：</strong>Standard（$15）で月625クレジット。Gen-3 Alpha 10秒動画なら約17本が目安です。制御機能を併用すると消費クレジットが増えるため、制作本数が多い場合はPro（$35）以上のプランが検討候補になります。</p>
+
+    <div class="disclaimer-note-box">
+      <p>{SITE_CONFIG.pricingDisclaimer}</p>
+    </div>
+
+    <h2>商用利用ガイド</h2>
+    <div class="callout callout-success">
+      <h3>✅ 商用利用：可能（Standard $15/月以上・規約準拠）</h3>
+      <p>Runwayの利用規約では、<strong>有料プラン（Standard以上）加入中の生成コンテンツについて商用利用が許可されています</strong>（最新規約・プラン条件は公式サイトにて要確認）。広告映像やMV、VFX制作等の現場での活用事例も紹介されています。</p>
+    </div>
+
+    <h3>商用利用の強み</h3>
+    <ul>
+      <li><strong>権利関係が明確：</strong>生成物の著作権はユーザーに帰属（Runwayは権利主張しない）</li>
+      <li><strong>インディビデュアル・エンタープライズ両対応：</strong>フリーランスから大手スタジオまで同条件</li>
+      <li><strong>編集プロジェクトファイルも商用可：</strong>Runwayエディタで作ったタイムライン・合成データも含む</li>
+      <li><strong>API商用利用可：</strong>Pro以上でAPI経由の商用システム組み込みOK</li>
+    </ul>
+
+    <h3>注意点</h3>
+    <ul>
+      <li>Basic（無料）プランは商用不可・ウォーターマーク付き</li>
+      <li>実在人物・有名IP・商標・楽曲等の権利は別途クリア必要</li>
+      <li>学習データの権利関係は不透明（業界共通課題）。リスク許容度に応じて法務確認推奨</li>
+      <li>解約後も生成済みコンテンツの利用権は継続</li>
+    </ul>
+
+    <h2>実検証：機能別品質・使いやすさ評価</h2>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>機能・用途</th>
+            <th>品質</th>
+            <th>操作性</th>
+            <th>実用性</th>
+            <th>代替難易度</th>
+            <th>総合</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Text-to-Video (Gen-3)</td>
+            <td>★★★★★</td>
+            <td>★★★★☆</td>
+            <td>★★★★☆</td>
+            <td>高 (Klingで代替可)</td>
+            <td>★★★★☆</td>
+          </tr>
+          <tr>
+            <td>Image-to-Video</td>
+            <td>★★★★★</td>
+            <td>★★★★★</td>
+            <td>★★★★★</td>
+            <td>中 (Kling/Viduで代替可)</td>
+            <td>★★★★★</td>
+          </tr>
+          <tr>
+            <td>Motion Brush</td>
+            <td>★★★★☆</td>
+            <td>★★★★★</td>
+            <td>★★★★★</td>
+            <td>極高 (代替ほぼなし)</td>
+            <td>★★★★★</td>
+          </tr>
+          <tr>
+            <td>Camera Control</td>
+            <td>★★★★★</td>
+            <td>★★★★☆</td>
+            <td>★★★★★</td>
+            <td>高 (3Dソフトで代替可)</td>
+            <td>★★★★★</td>
+          </tr>
+          <tr>
+            <td>Inpainting</td>
+            <td>★★★★☆</td>
+            <td>★★★★☆</td>
+            <td>★★★★★</td>
+            <td>高 (After Effectsで代替可)</td>
+            <td>★★★★★</td>
+          </tr>
+          <tr>
+            <td>Director Mode / Act-One</td>
+            <td>★★★★☆</td>
+            <td>★★★☆☆</td>
+            <td>★★★★☆</td>
+            <td>極高 (モキャプ必要)</td>
+            <td>★★★★☆</td>
+          </tr>
+          <tr>
+            <td>Lip Sync</td>
+            <td>★★★★★</td>
+            <td>★★★★★</td>
+            <td>★★★★★</td>
+            <td>中 (他TTS+ツールで代替可)</td>
+            <td>★★★★★</td>
+          </tr>
+          <tr>
+            <td>統合エディタ (Timeline)</td>
+            <td>★★★★★</td>
+            <td>★★★★☆</td>
+            <td>★★★★★</td>
+            <td>極高 (Premiere等別途必要)</td>
+            <td>★★★★★</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>メリット・デメリット</h2>
+
+    <div class="pros-cons">
+      <div class="pros">
+        <h3>✅ メリット</h3>
+        <ul>
+          <li>生成〜編集までブラウザ完結（Premiere/After Effects不要で完結可能）</li>
+          <li>Motion Brush・Camera Control・Inpainting等、プロ制御機能が充実</li>
+          <li>Director Mode・Act-Oneで演技・表情制御が可能（モキャプ代替）</li>
+          <li>Lip Syncで多言語対応の口パク自動生成</li>
+          <li>Gen-3 Alphaで1080p/4K・高忠実度・複雑プロンプト理解</li>
+          <li>チーム協業・アセット共有・バージョン管理機能搭載</li>
+          <li>API提供（Pro以上）でパイプライン自動化可能</li>
+          <li>商用利用権利明確、ハリウッド実績多数で信頼性高</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h3>⚠️ デメリット・注意点</h3>
+        <ul>
+          <li>最大16秒まで（Klingの2分に大きく劣る）</li>
+          <li>料金が高め：Standard $15〜、実質Pro $35〜必要</li>
+          <li>生成速度は平均的（30〜60秒/本）、Viduの5〜10倍遅い</li>
+          <li>ブラウザベースで重い処理時はメモリ・GPU負荷大</li>
+          <li>オフライン不可、インターネット必須</li>
+          <li>学習データ権利リスクは自己責任（全ツール共通）</li>
+          <li>クレジット繰越不可、月ごとリセット</li>
+          <li>日本語UIなし（英語のみ）、プロンプトは日本語可</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>プロダクションワークフローへの組み込み方</h2>
+    <p>Runwayを「生成ツール」ではなく「制作パイプラインの一環」として組み込む実践パターンです。</p>
+
+    <h3>パターンA：プリビズ・コンテ・ラフ作成</h3>
+    <ol>
+      <li>脚本・絵コンテから主要カットをGen-3 Alphaで生成</li>
+      <li>Camera Controlでカメラワーク検証、Motion Brushでアクション確認</li>
+      <li>タイムラインでカット順・尺・テンポ調整、プレゼン用動画書き出し</li>
+      <li>承認後、実撮影・3DCG・VFXへ展開</li>
+    </ol>
+
+    <h3>パターンB：VFX・合成・修正の高速化</h3>
+    <ol>
+      <li>実撮影素材をRunwayにアップロード</li>
+      <li>Inpaintingで不要物除去、背景差し替え、セット延長</li>
+      <li>Gen-3 Alphaで追加エレメント（煙・火・粒子・群衆）生成・合成</li>
+      <li>色調・グレード調整、書き出し → After Effects/ Nuke で最終仕上げ</li>
+    </ol>
+
+    <h3>パターンC：SNS・広告動画の量産・ローカライズ</h3>
+    <ol>
+      <li>マスターカットをGen-3 Alphaで生成</li>
+      <li>Director Modeで表情・アクションバリエーション作成</li>
+      <li>Lip Syncで多言語版（日/英/中/韓等）一括生成</li>
+      <li>エディタでテロップ・ロゴ・CTA挿入、アスペクト比自動リサイズ</li>
+      <li>API連携でCMS・広告配信プラットフォームへ自動アップロード</li>
+    </ol>
+
+    <h2>他ツールとの使い分け・併用戦略</h2>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>フェーズ</th>
+            <th>推奨ツール</th>
+            <th>理由</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>アイデア出し・大量検証</td>
+            <td>Vidu / Pollo AI</td>
+            <td>高速・安価で大量バリエーション生成</td>
+          </tr>
+          <tr>
+            <td>高画質・長尺・物理演算が必要な本番カット</td>
+            <td>Kling AI</td>
+            <td>1080p・長尺生成・物理シミュレーションが強み</td>
+          </tr>
+          <tr>
+            <td>制御・編集・合成・ローカライズが必要</td>
+            <td><strong>Runway Gen-3 Alpha</strong></td>
+            <td>Motion Brush・Camera・Inpainting・Editor・Lip Sync統合</td>
+          </tr>
+          <tr>
+            <td>最終仕上げ・配信フォーマット対応</td>
+            <td>Runway Editor / Premiere / After Effects</td>
+            <td>カラグレ・音声ミックス・マスタリング</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>こんな人におすすめ</h2>
+    <ul>
+      <li>✅ <strong>映像制作プロ・VFXアーティスト・モーションデザイナー</strong></li>
+      <li>✅ <strong>「生成して終わり」ではなく「生成→編集→納品」を一気通貫で</strong></li>
+      <li>✅ <strong>カメラワーク・モーション・演技を細かく制御したい</strong></li>
+      <li>✅ <strong>グリーンバックなしで合成・背景差し替えしたい</strong></li>
+      <li>✅ <strong>多言語展開・ローカライズでLip Sync活用したい</strong></li>
+      <li>✅ <strong>チームでアセット共有・バージョン管理しながら制作</strong></li>
+      <li>❌ <strong>長尺（30秒以上）のシネマティック映像が必要</strong> → Kling AI推奨</li>
+      <li>❌ <strong>予算重視・コスパ最優先で商用利用</strong> → Vidu / Pollo AI推奨</li>
+      <li>❌ <strong>日本語UIで手軽に始めたい初心者</strong> → Pollo AI推奨</li>
+      <li>❌ <strong>大量高速生成・API自動化が主目的</strong> → Vidu推奨</li>
+    </ul>
+
+    <h2>まとめ：映像クリエイターのための「統合コックピット」</h2>
+    <p>Runway Gen-3 Alphaは、単なる動画生成AIを超え、<strong>「映像制作の統合コックピット」</strong>として完成度を高めています。<strong>Motion Brush・Camera Control・Inpainting・Director Mode・Lip Sync・Timeline Editor</strong>が一つのブラウザタブで完結する体験は、他ツールに真似できない強みです。</p>
+
+    <p>画質・長尺ではKlingに、速度・コスパではViduに譲る部分がありますが、<strong>「制御して編集して納品する」ワークフロー</strong>においてはRunwayが独自のポジションを確立しています。月額$35（Pro）は決して安くありませんが、編集や合成の工数削減を重視する制作現場では、用途が合えば費用対効果を見込みやすいツールといえます。</p>
+
+    <p>まずは<strong>Basic（無料）でGen-2を触り、Standard（$15）でGen-3 AlphaのMotion Brush・Camera Controlを1週間試す</strong>のがおすすめ。その「制御感」を体験すれば、現場導入の判断がつくはずです。</p>
+
+    <div class="article-related">
+      <h3>関連記事</h3>
+      <ul>
+        <li><a href="/articles/pollo-ai-review/">Pollo AI徹底レビュー｜料金プラン・クレジット制・搭載モデルと使い方を解説</a></li>
+        <li><a href="/articles/kling-ai-review/">Kling AI徹底レビュー｜高精細・長尺動画生成の実力と料金・商用利用ガイド</a></li>
+        <li><a href="/articles/vidu-ai-review/">Vidu AI徹底レビュー｜生成スピード・キャラクター一貫性の強みと活用法</a></li>
+        <li><a href="/articles/">比較記事一覧に戻る</a></li>
+      </ul>
+    </div>
+  </div>
+</ArticleLayout>
+
+<style>
+  .article-body {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .article-summary {
+    background: var(--color-info-bg);
+    border: 1px solid var(--color-info);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .article-summary h2 {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+    color: var(--color-info);
+  }
+
+  .summary-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .summary-list li {
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--color-info);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+  }
+
+  .summary-list strong {
+    color: var(--color-text);
+  }
+
+  .article-body h2 {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    margin-top: var(--space-2xl);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--color-border);
+    color: var(--color-text);
+  }
+
+  .article-body h3 {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-md);
+    color: var(--color-text);
+  }
+
+  .article-body p {
+    margin-bottom: var(--space-md);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .article-body strong {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .article-body ul, .article-body ol {
+    margin-bottom: var(--space-md);
+    padding-left: var(--space-xl);
+  }
+
+  .article-body li {
+    margin-bottom: var(--space-xs);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .article-body a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .article-body a:hover {
+    color: var(--color-primary-dark);
+  }
+
+  .article-placeholder-image {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+  }
+
+  .article-placeholder-image svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .article-body figure {
+    margin: var(--space-xl) 0;
+  }
+
+  .article-body figcaption {
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-top: var(--space-sm);
+  }
+
+  .callout {
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    margin: var(--space-lg) 0;
+  }
+
+  .callout h3 {
+    margin-top: 0;
+    margin-bottom: var(--space-sm);
+    font-size: var(--text-lg);
+  }
+
+  .callout p {
+    margin: 0;
+  }
+
+  .callout-success {
+    background: var(--color-success-bg);
+    border: 1px solid var(--color-success);
+    color: #065f46;
+  }
+
+  .pros-cons {
+    display: grid;
+    gap: var(--space-lg);
+    margin: var(--space-xl) 0;
+  }
+
+  @media (min-width: 768px) {
+    .pros-cons {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .pros, .cons {
+    padding: var(--space-lg);
+    border-radius: var(--radius-xl);
+    min-width: 0;
+  }
+
+  .pros {
+    background: var(--color-success-bg);
+    border: 1px solid var(--color-success);
+  }
+
+  .cons {
+    background: var(--color-warning-bg);
+    border: 1px solid var(--color-warning);
+  }
+
+  .pros h3, .cons h3 {
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+    font-size: var(--text-lg);
+  }
+
+  .pros ul, .cons ul {
+    margin: 0;
+    padding-left: var(--space-lg);
+  }
+
+  .pros li, .cons li {
+    margin-bottom: var(--space-sm);
+  }
+
+  .article-related {
+    margin-top: var(--space-2xl);
+    padding: var(--space-xl);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+  }
+
+  .article-related h3 {
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+    font-size: var(--text-lg);
+  }
+
+  .article-related ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .article-related li {
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+  }
+
+  .article-related li:hover {
+    border-color: var(--color-primary);
+    transform: translateX(4px);
+  }
+
+  .article-related a {
+    font-weight: 500;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .article-related a:hover {
+    color: var(--color-primary);
+  }
+</style>

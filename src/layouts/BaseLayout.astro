@@ -1,0 +1,103 @@
+---
+// ベースレイアウト
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_CONFIG } from '../config/site.config';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  twitterCard?: 'summary' | 'summary_large_image';
+  canonicalURL?: string;
+  currentPath?: string;
+  structuredData?: object;
+}
+
+const {
+  title,
+  description,
+  ogImage = SITE_CONFIG.defaultOgImage,
+  ogType = 'website',
+  twitterCard = 'summary_large_image',
+  canonicalURL,
+  currentPath = '/',
+  structuredData,
+} = Astro.props;
+
+const siteName = SITE_CONFIG.name;
+const siteUrl = SITE_CONFIG.url;
+const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+const fullUrl = canonicalURL || new URL(currentPath || Astro.url.pathname, siteUrl).toString();
+const fullOgImage = new URL(ogImage, siteUrl).toString();
+
+const defaultWebsiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteName,
+  url: siteUrl,
+  description: SITE_CONFIG.description,
+  inLanguage: SITE_CONFIG.lang,
+};
+
+const jsonLd = structuredData || defaultWebsiteSchema;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={fullUrl} />
+    <link rel="alternate" type="application/rss+xml" title={`${siteName} - RSS`} href="/rss.xml" />
+
+    <!-- 基本メタタグ -->
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="AI動画生成, 動画生成AI, Pollo AI, Kling AI, Vidu AI, Runway Gen-2, ツール比較, レビュー, 商用利用, 料金プラン" />
+    <meta name="author" content={SITE_CONFIG.author} />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={fullUrl} />
+    <meta property="og:image" content={fullOgImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content={SITE_CONFIG.locale} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content={twitterCard} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOgImage} />
+
+    <!-- ファビコン -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- フォントプリロード -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+
+    <!-- 構造化データ -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <Header currentPath={currentPath} />
+    <main id="main-content" role="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

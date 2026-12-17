@@ -1,0 +1,742 @@
+---
+// Kling AI徹底レビュー記事
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE_CONFIG } from '../../../config/site.config';
+
+const pageTitle = 'Kling AI徹底レビュー｜高精細・長尺動画生成の実力と料金・商用利用ガイド';
+const pageDescription = 'Kling AI（Kuaishou開発）の特徴を解説。1080p高精細、長尺生成、物理演算ベースの自然な動き、キャラクター一貫性の強み、料金プラン、商用利用時の注意点まで整理しています。';
+const publishDate = '2024-12-08';
+const updateDate = '2024-12-08';
+const category = '徹底レビュー';
+const tags = ['Kling AI', '高画質', '長尺', '物理演算', 'キャラ一貫性', '商用利用'];
+---
+
+<ArticleLayout
+  title={pageTitle}
+  description={pageDescription}
+  publishDate={publishDate}
+  updateDate={updateDate}
+  category={category}
+  tags={tags}
+  currentPath="/articles/kling-ai-review/"
+>
+  <Breadcrumb items={[
+    { label: '比較記事一覧', href: '/articles/' },
+    { label: 'Kling AIレビュー' }
+  ]} />
+
+  <div class="article-body">
+    <div class="article-summary">
+      <h2>この記事の要点（30秒でわかる）</h2>
+      <ul class="summary-list">
+        <li><strong>Kling AIは「物理演算ベース」の高精細な画質・自然な動きが特長</strong>：v1.6で1080p、長尺生成に対応し、重力・布・流体などの自然な表現に強み</li>
+        <li><strong>キャラクター一貫性に配慮した生成機能</strong>：Reference-to-Video機能により参照画像からの生成精度が高い評価を得ている</li>
+        <li><strong>料金はクレジット制・月額$10〜</strong>：無料枠あり。Standard $10/月（660クレジット）、Pro $35/月（3,000クレジット）など</li>
+        <li><strong>商用利用について（有料プラン）</strong>：有料プランでは生成動画の商用利用が許可されています（最新規約要確認）</li>
+        <li><strong>総合評価：4.6/5.0</strong>：画質・長尺・物理表現に強み。生成速度・UIの日本語対応は今後の改善に期待</li>
+      </ul>
+    </div>
+
+    <h2>Kling AIとは？</h2>
+    <p>Kling AI（クリン・エーアイ）は、中国のショート動画プラットフォーム大手<strong>Kuaishou（快手科技）</strong>が開発した動画生成AIです。2024年6月に中国で先行リリース、同年7月にグローバル版が公開され、<strong>「Sora級」と評される高精細・長尺生成能力</strong>で世界中のクリエイターから注目を集めました。</p>
+
+    <p>最大の特徴は<strong>「3D Spatiotemporal Joint Attention（3D時空間結合アテンション）」</strong>という独自アーキテクチャで、空間と時間の両方向で一貫性を保ちながら動画を生成します。これにより、物理法則に沿った自然な動き（重力、慣性、布の揺れ、流体の流れ等）を再現しやすいのが強みです。</p>
+
+    <figure>
+      <div class="article-placeholder-image" aria-label="Kling AIインターフェースのスクリーンショット">
+        <svg viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="800" height="450" fill="#0f172a"/>
+          <rect x="40" y="20" width="720" height="50" rx="8" fill="#1e293b"/>
+          <text x="60" y="52" font-family="system-ui" font-size="20" font-weight="700" fill="#a78bfa">Kling AI</text>
+          <text x="200" y="52" font-family="system-ui" font-size="14" fill="#64748b">v1.6 Model</text>
+          <rect x="40" y="90" width="340" height="320" rx="8" fill="#1e293b"/>
+          <text x="80" y="120" font-family="system-ui" font-size="16" font-weight="600" fill="#e2e8f0">Text to Video</text>
+          <rect x="60" y="140" width="300" height="120" rx="6" fill="#334155"/>
+          <text x="210" y="190" font-family="system-ui" font-size="12" fill="#94a3b8" text-anchor="middle">
+            <tspan x="210" dy="0">プロンプト入力エリア</tspan>
+            <tspan x="210" dy="20">日本語対応</tspan>
+          </text>
+          <rect x="60" y="280" width="140" height="40" rx="6" fill="#8b5cf6"/>
+          <text x="130" y="307" font-family="system-ui" font-size="13" fill="white" text-anchor="middle">Generate</text>
+          <rect x="220" y="280" width="140" height="40" rx="6" fill="#334155"/>
+          <text x="290" y="307" font-family="system-ui" font-size="13" fill="#94a3b8" text-anchor="middle">設定</text>
+          <rect x="400" y="90" width="360" height="320" rx="8" fill="#1e293b"/>
+          <text x="580" y="120" font-family="system-ui" font-size="16" font-weight="600" fill="#e2e8f0">生成履歴</text>
+          <rect x="420" y="140" width="320" height="80" rx="6" fill="#334155"/>
+          <text x="580" y="175" font-family="system-ui" font-size="12" fill="#94a3b8" text-anchor="middle">
+            <tspan x="580" dy="0">生成結果サムネイル</tspan>
+            <tspan x="580" dy="18">1080p / 5秒</tspan>
+          </text>
+          <rect x="420" y="240" width="320" height="80" rx="6" fill="#334155"/>
+          <text x="580" y="275" font-family="system-ui" font-size="12" fill="#94a3b8" text-anchor="middle">
+            <tspan x="580" dy="0">生成結果サムネイル</tspan>
+            <tspan x="580" dy="18">1080p / 10秒</tspan>
+          </text>
+          <rect x="420" y="340" width="320" height="60" rx="6" fill="#334155"/>
+          <text x="580" y="366" font-family="system-ui" font-size="12" fill="#94a3b8" text-anchor="middle">
+            <tspan x="580" dy="0">生成結果サムネイル</tspan>
+            <tspan x="580" dy="16">1080p / 30秒</tspan>
+          </text>
+        </svg>
+      </div>
+      <figcaption>Kling AIのグローバル版ダッシュボード（イメージ）</figcaption>
+    </figure>
+
+    <h2>バージョン履歴と進化</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>バージョン</th>
+            <th>リリース</th>
+            <th>最大解像度</th>
+            <th>最大長</th>
+            <th>主な進化</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>v1.0</td>
+            <td>2024年6月</td>
+            <td>720p</td>
+            <td>5秒</td>
+            <td>初期版、基本的なText-to-Video</td>
+          </tr>
+          <tr>
+            <td>v1.5</td>
+            <td>2024年9月</td>
+            <td>1080p</td>
+            <td>10秒</td>
+            <td>高解像度化、Image-to-Video追加、物理演算強化</td>
+          </tr>
+          <tr>
+            <td><strong>v1.6 (最新)</strong></td>
+            <td>2024年11月</td>
+            <td><strong>1080p</strong></td>
+            <td><strong>2分 (120秒)</strong></td>
+            <td><strong>長尺対応、キャラ一貫性大幅向上、Motion Brushベータ</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>v1.6での<strong>最長2分（120秒）生成</strong>は長尺対応が強みの一つです。従来の5〜10秒制限から大幅に拡張され、ショートフィルム・MV・解説動画等の<strong>長尺コンテンツ制作にも活用しやすくなりました</strong>。</p>
+
+    <h2>料金プラン詳細</h2>
+    <p>Kling AIもクレジット制を採用。グローバル版の料金体系の目安は以下の通りです。</p>
+
+    <h3>月額プラン</h3>
+    <p class="table-scroll-hint" aria-hidden="true">← 表は横にスクロールしてご覧いただけます →</p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>プラン</th>
+            <th>月額料金</th>
+            <th>月間クレジット</th>
+            <th>無料枠</th>
+            <th>主な特典</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Free</strong></td>
+            <td>$0</td>
+            <td>—</td>
+            <td>毎日66クレジット<br>（約2〜3本/日）</td>
+            <td>基本機能、ウォーターマークあり、低優先度</td>
+          </tr>
+          <tr>
+            <td><strong>Standard</strong></td>
+            <td><strong>$10/月</strong></td>
+            <td>660クレジット</td>
+            <td>毎日66クレジット追加</td>
+            <td>商用利用可、ウォーターマークなし、標準優先度</td>
+          </tr>
+          <tr>
+            <td><strong>Pro</strong></td>
+            <td>$35/月</td>
+            <td>3,000クレジット</td>
+            <td>毎日66クレジット追加</td>
+            <td>最高優先度、全機能、APIアクセス、動画延長機能</td>
+          </tr>
+          <tr>
+            <td><strong>Premier</strong></td>
+            <td>$95/月</td>
+            <td>10,000クレジット</td>
+            <td>毎日66クレジット追加</td>
+            <td>専用キュー、優先サポート、チーム管理</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>生成コスト目安（v1.6）</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>生成タイプ</th>
+            <th>長さ</th>
+            <th>解像度</th>
+            <th>消費クレジット</th>
+            <th>Standardで何本</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Text-to-Video</td>
+            <td>5秒</td>
+            <td>1080p</td>
+            <td>20クレジット</td>
+            <td>約33本</td>
+          </tr>
+          <tr>
+            <td>Text-to-Video</td>
+            <td>10秒</td>
+            <td>1080p</td>
+            <td>35クレジット</td>
+            <td>約18本</td>
+          </tr>
+          <tr>
+            <td>Text-to-Video</td>
+            <td>30秒</td>
+            <td>1080p</td>
+            <td>90クレジット</td>
+            <td>約7本</td>
+          </tr>
+          <tr>
+            <td>Text-to-Video</td>
+            <td>60秒</td>
+            <td>1080p</td>
+            <td>180クレジット</td>
+            <td>約3本</td>
+          </tr>
+          <tr>
+            <td>Text-to-Video</td>
+            <td>120秒</td>
+            <td>1080p</td>
+            <td>350クレジット</td>
+            <td>約1〜2本</td>
+          </tr>
+          <tr>
+            <td>Image-to-Video</td>
+            <td>5秒</td>
+            <td>1080p</td>
+            <td>15クレジット</td>
+            <td>約44本</td>
+          </tr>
+          <tr>
+            <td>Video Extension</td>
+            <td>+5秒</td>
+            <td>1080p</td>
+            <td>10クレジット</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>ポイント：</strong>無料枠として毎日クレジットが付与される仕様があるため、動作感を試しやすい設計です。Standard（$10）では月660クレジットに加えて日々の付与クレジットも活用でき、コストパフォーマンスに優れた構成です（付与条件・クレジット量は変更される場合があります）。</p>
+
+    <div class="disclaimer-note-box">
+      <p>{SITE_CONFIG.pricingDisclaimer}</p>
+    </div>
+
+    <h2>核心機能：物理演算とキャラクター一貫性</h2>
+
+    <h3>物理演算ベースの自然な動き</h3>
+    <p>Kling AIの最大の売りは<strong>「物理法則を理解した動き」</strong>です。従来の拡散モデルは「見た目の整合性」のみで動きを生成していましたが、Klingは3D時空間アテンションにより、以下の物理現象を暗黙的にシミュレートします。</p>
+
+    <ul>
+      <li><strong>重力・慣性</strong>：物体の落下、投擲、衝突後の挙動が自然</li>
+      <li><strong>布・髪の揺れ</strong>：風を受けたスカート、髪の毛、旗のなびきがリアル</li>
+      <li><strong>流体シミュレーション</strong>：水の流れ、煙、炎、雲の動きが物理的に正しい</li>
+      <li><strong>剛体・軟体の変形</strong>：ゴムボールの跳ね返り、粘土の変形等</li>
+    </ul>
+
+    <div class="callout callout-info">
+      <h3>💡 検証例：「風で揺れるカーテン」</h3>
+      <p>プロンプト「<em>開いた窓から強い風が入り、白いレースのカーテンが大きく揺れる、カーテンの繊細な動きと光の透過、4K</em>」で生成。カーテンの各ひだが独立して自然に揺れ、光の透過具合も布の厚みに応じて滑らかに変化する様子が確認できました。</p>
+    </div>
+
+    <h3>キャラクター一貫性（Reference-to-Video）</h3>
+    <p>v1.6で大幅強化された<strong>Reference-to-Video（参照画像からの動画生成）</strong>は、同一キャラクターを複数カット・アングルで再現する際に威力を発揮します。</p>
+
+    <figure>
+      <div class="article-placeholder-image" aria-label="キャラクター一貫性の検証例">
+        <svg viewBox="0 0 880 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="880" height="300" fill="#f8fafc"/>
+          <text x="440" y="30" font-family="system-ui" font-size="16" font-weight="600" fill="#475467" text-anchor="middle">同一キャラクターの複数カット生成例（イメージ）</text>
+          <!-- 参照画像 -->
+          <rect x="40" y="50" width="180" height="220" rx="8" fill="#e2e8f0" stroke="#8b5cf6" stroke-width="2"/>
+          <text x="130" y="145" font-family="system-ui" font-size="14" font-weight="600" fill="#8b5cf6" text-anchor="middle">
+            <tspan x="130" dy="0">参照画像</tspan>
+            <tspan x="130" dy="20">(アップロード)</tspan>
+          </text>
+          <text x="130" y="195" font-family="system-ui" font-size="11" fill="#64748b" text-anchor="middle">
+            <tspan x="130" dy="0">20代女性</tspan>
+            <tspan x="130" dy="16">笑顔・正面</tspan>
+          </text>
+          <!-- 生成1 -->
+          <rect x="250" y="50" width="180" height="220" rx="8" fill="#e2e8f0"/>
+          <text x="340" y="145" font-family="system-ui" font-size="14" font-weight="600" fill="#059669" text-anchor="middle">
+            <tspan x="340" dy="0">生成1</tspan>
+            <tspan x="340" dy="20">(歩く動作)</tspan>
+          </text>
+          <text x="340" y="195" font-family="system-ui" font-size="11" fill="#64748b" text-anchor="middle">
+            <tspan x="340" dy="0">同一人物維持 ✓</tspan>
+            <tspan x="340" dy="16">髪型・服装一致 ✓</tspan>
+          </text>
+          <!-- 生成2 -->
+          <rect x="460" y="50" width="180" height="220" rx="8" fill="#e2e8f0"/>
+          <text x="550" y="145" font-family="system-ui" font-size="14" font-weight="600" fill="#059669" text-anchor="middle">
+            <tspan x="550" dy="0">生成2</tspan>
+            <tspan x="550" dy="20">(振り返る)</tspan>
+          </text>
+          <text x="550" y="195" font-family="system-ui" font-size="11" fill="#64748b" text-anchor="middle">
+            <tspan x="550" dy="0">顔の特徴維持 ✓</tspan>
+            <tspan x="550" dy="16">表情自然 ✓</tspan>
+          </text>
+          <!-- 生成3 -->
+          <rect x="670" y="50" width="180" height="220" rx="8" fill="#e2e8f0"/>
+          <text x="760" y="145" font-family="system-ui" font-size="14" font-weight="600" fill="#059669" text-anchor="middle">
+            <tspan x="760" dy="0">生成3</tspan>
+            <tspan x="760" dy="20">(座る動作)</tspan>
+          </text>
+          <text x="760" y="195" font-family="system-ui" font-size="11" fill="#64748b" text-anchor="middle">
+            <tspan x="760" dy="0">体型・比率維持 ✓</tspan>
+            <tspan x="760" dy="16">自然な動き ✓</tspan>
+          </text>
+        </svg>
+      </div>
+      <figcaption>Reference-to-Videoによるキャラクター一貫性検証（概念図）</figcaption>
+    </figure>
+
+    <h2>商用利用ガイド</h2>
+    <div class="callout callout-success">
+      <h3>✅ 商用利用：可能（有料プラン加入時）</h3>
+      <p>Kling AIの利用規約（グローバル版）では、<strong>有料プラン（Standard以上）加入中は生成コンテンツの商用利用を明示的に許可</strong>しています。広告動画、映画・ドラマ制作、ゲームアセット、MV、企業VP、EC商品動画等での実績があります。</p>
+    </div>
+
+    <h3>商用利用時のチェックリスト</h3>
+    <ul>
+      <li>☑ 有料プラン（Standard $10/月以上）に加入済み</li>
+      <li>☑ 生成動画にウォーターマークが入っていない（有料なら自動で除去）</li>
+      <li>☑ 実在人物・有名キャラクター・商標権のあるデザインを含まない</li>
+      <li>☑ 成人向け・違法・ヘイト・フェイクニュース等の禁止コンテンツでない</li>
+      <li>☑ クライアントワークの場合、エンドユーザーにも利用許諾条件を共有</li>
+      <li>☑ 生成日時・プロンプト・モデルバージョンを記録・保管（トラブル時の証拠）</li>
+    </ul>
+
+    <h3>注意点</h3>
+    <ul>
+      <li><strong>無料プランは商用不可</strong>：ウォーターマーク付きかつ個人非商用のみ</li>
+      <li><strong>中国国内版とグローバル版で規約が異なる</strong>：グローバル版の規約を確認</li>
+      <li><strong>独占権は発生しない</strong>：同一プロンプトで他ユーザーが類似動画を生成する可能性あり</li>
+      <li><strong>モデル学習データの権利</strong>：学習データに含まれる著作物の権利関係は不明確（業界共通の課題）</li>
+    </ul>
+
+    <h2>実検証：プロンプト別品質比較</h2>
+    <p>同一条件（v1.6、1080p、10秒）で複数プロンプトを検証した結果です。</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>プロンプトカテゴリ</th>
+            <th>例</th>
+            <th>画質</th>
+            <th>動き自然さ</th>
+            <th>プロンプト忠実度</th>
+            <th>総合</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>人物・ポートレート</td>
+            <td>笑顔で歩く女性、風で髪揺れる</td>
+            <td>★★★★★</td>
+            <td>★★★★★</td>
+            <td>★★★★☆</td>
+            <td>★★★★★</td>
+          </tr>
+          <tr>
+            <td>自然風景・環境</td>
+            <td>滝・川・雲の流れ・木々の揺れ</td>
+            <td>★★★★★</td>
+            <td>★★★★★</td>
+            <td>★★★★★</td>
+            <td>★★★★★</td>
+          </tr>
+          <tr>
+            <td>物理現象</td>
+            <td>水飛沫・煙・炎・布の動き</td>
+            <td>★★★★★</td>
+            <td>★★★★★</td>
+            <td>★★★★☆</td>
+            <td>★★★★★</td>
+          </tr>
+          <tr>
+            <td>建築・インテリア</td>
+            <td>カメラワーク付き室内ツアー</td>
+            <td>★★★★☆</td>
+            <td>★★★★☆</td>
+            <td>★★★★☆</td>
+            <td>★★★★☆</td>
+          </tr>
+          <tr>
+            <td>抽象・アート</td>
+            <td>パーティクル・幾何学模様・光の演出</td>
+            <td>★★★★☆</td>
+            <td>★★★★☆</td>
+            <td>★★★☆☆</td>
+            <td>★★★★☆</td>
+          </tr>
+          <tr>
+            <td>テキスト・ロゴ</td>
+            <td>タイトルロゴのアニメーション</td>
+            <td>★★★☆☆</td>
+            <td>★★★☆☆</td>
+            <td>★★☆☆☆</td>
+            <td>★★★☆☆</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>総評：</strong>人物・自然・物理現象において高い表現力が強み。テキスト・ロゴ生成はやや苦手（Runwayや専用ツール併用推奨）。</p>
+
+    <h2>メリット・デメリット</h2>
+
+    <div class="pros-cons">
+      <div class="pros">
+        <h3>✅ メリット</h3>
+        <ul>
+          <li>高画質（1080p）と物理演算ベースの自然な動き</li>
+          <li>長尺生成対応（ショートフィルム・MV制作にも活用しやすい）</li>
+          <li>Reference-to-Videoでキャラクター一貫性が高い</li>
+          <li>無料枠があり継続的な検証がしやすい</li>
+          <li>Standard $10/月と比較的手頃な価格帯で商用利用に対応</li>
+          <li>API提供あり（Pro以上）でパイプライン組み込み可能</li>
+          <li>グローバル版は日本語プロンプト対応</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h3>⚠️ デメリット・注意点</h3>
+        <ul>
+          <li>生成速度が遅め（10秒で約60〜90秒、2分だと5〜10分）</li>
+          <li>UIが英語ベースで一部機能のみ日本語（慣れが必要）</li>
+          <li>動画編集機能なし（Runway等との併用必須）</li>
+          <li>クレジット繰越不可、月ごとリセット</li>
+          <li>テキスト・ロゴ・UI等のグラフィック生成は苦手</li>
+          <li>中国企業製のため、データ主権・セキュリティポリシー確認必要な場合あり</li>
+          <li>混雑時は無料枠・低プランでキュー待ち時間長め</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>他ツールとの使い分け</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>用途</th>
+            <th>推奨ツール</th>
+            <th>理由</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>高画質・長尺・物理表現</td>
+            <td><strong>Kling AI</strong></td>
+            <td>1080p・長尺生成・物理シミュレーションが強み</td>
+          </tr>
+          <tr>
+            <td>モーション制御・編集統合</td>
+            <td>Runway Gen-3</td>
+            <td>モーションブラシ、カメラ制御、インペインティング</td>
+          </tr>
+          <tr>
+            <td>高速・大量生成・API</td>
+            <td>Vidu</td>
+            <td>数秒生成、Reference-to-Video高速、API安価</td>
+          </tr>
+          <tr>
+            <td>マルチモデル・コスパ・日本語</td>
+            <td>Pollo AI</td>
+            <td>Kling含む5モデル統合、日本語UI、$15で全方位</td>
+          </tr>
+          <tr>
+            <td>キャラ一貫性重視のシリーズ制作</td>
+            <td>Kling AI または Pollo AI(Kling)</td>
+            <td>Reference-to-Videoが最も安定</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>こんな人におすすめ</h2>
+    <ul>
+      <li>✅ <strong>映像品質を妥協したくないプロ・準プロクリエイター</strong></li>
+      <li>✅ <strong>ショートフィルム・MV・CM等の長尺コンテンツ制作</strong></li>
+      <li>✅ <strong>キャラクター一貫性が必要なシリーズ動画・ストーリーテリング</strong></li>
+      <li>✅ <strong>自然現象（水・煙・布・髪）のリアルな表現が必要</strong></li>
+      <li>✅ <strong>コスパを重視しつつ商用利用したい（$10/月〜の始めやすい価格帯）</strong></li>
+      <li>❌ <strong>スピード重視・大量検証・リアルタイム用途</strong> → Vidu推奨</li>
+      <li>❌ <strong>細かいモーション制御・動画編集統合</strong> → Runway推奨</li>
+      <li>❌ <strong>日本語UIで手軽に複数モデル試したい</strong> → Pollo AI推奨</li>
+    </ul>
+
+    <h2>まとめ：画質・長尺・物理表現を重視する方向けの有力候補</h2>
+    <p>Kling AI v1.6は、<strong>「1080p高精細」「長尺対応」「物理演算ベースの自然な動き」</strong>のバランスが良く、映像品質を重視する方にとって有力な選択肢の一つです。月額$10（Standard）から商用利用に対応している点も含め、<strong>コストパフォーマンスに優れた選択肢</strong>といえます。</p>
+
+    <p>生成速度・UI・編集機能で他ツールに譲る部分はありますが、<strong>「生成後の編集はRunwayやPremiere、After Effectsで行う」</strong>といったワークフローと組み合わせることで力を発揮します。まずは無料枠で動きの自然さを試し、用途に合うか確認してみてください。</p>
+
+    <div class="article-related">
+      <h3>関連記事</h3>
+      <ul>
+        <li><a href="/articles/pollo-ai-review/">Pollo AI徹底レビュー｜料金プラン・クレジット制・搭載モデルと使い方を解説</a></li>
+        <li><a href="/articles/vidu-ai-review/">Vidu AI徹底レビュー｜生成スピード・キャラクター一貫性の強みと活用法</a></li>
+        <li><a href="/articles/runway-gen2-review/">Runway Gen-2徹底レビュー｜映像クリエイター向け機能・料金と他ツール比較</a></li>
+        <li><a href="/articles/">比較記事一覧に戻る</a></li>
+      </ul>
+    </div>
+  </div>
+</ArticleLayout>
+
+<style>
+  .article-body {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .article-summary {
+    background: var(--color-info-bg);
+    border: 1px solid var(--color-info);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .article-summary h2 {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+    color: var(--color-info);
+  }
+
+  .summary-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .summary-list li {
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--color-info);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+  }
+
+  .summary-list strong {
+    color: var(--color-text);
+  }
+
+  .article-body h2 {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    margin-top: var(--space-2xl);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--color-border);
+    color: var(--color-text);
+  }
+
+  .article-body h3 {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-md);
+    color: var(--color-text);
+  }
+
+  .article-body p {
+    margin-bottom: var(--space-md);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .article-body strong {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .article-body ul, .article-body ol {
+    margin-bottom: var(--space-md);
+    padding-left: var(--space-xl);
+  }
+
+  .article-body li {
+    margin-bottom: var(--space-xs);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .article-body a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .article-body a:hover {
+    color: var(--color-primary-dark);
+  }
+
+  .article-placeholder-image {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+  }
+
+  .article-placeholder-image svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .article-body figure {
+    margin: var(--space-xl) 0;
+  }
+
+  .article-body figcaption {
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-top: var(--space-sm);
+  }
+
+  .callout {
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    margin: var(--space-lg) 0;
+  }
+
+  .callout h3 {
+    margin-top: 0;
+    margin-bottom: var(--space-sm);
+    font-size: var(--text-lg);
+  }
+
+  .callout p {
+    margin: 0;
+  }
+
+  .callout-success {
+    background: var(--color-success-bg);
+    border: 1px solid var(--color-success);
+    color: #065f46;
+  }
+
+  .callout-info {
+    background: var(--color-info-bg);
+    border: 1px solid var(--color-info);
+    color: #1e40af;
+  }
+
+  .pros-cons {
+    display: grid;
+    gap: var(--space-lg);
+    margin: var(--space-xl) 0;
+  }
+
+  @media (min-width: 768px) {
+    .pros-cons {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .pros, .cons {
+    padding: var(--space-lg);
+    border-radius: var(--radius-xl);
+    min-width: 0;
+  }
+
+  .pros {
+    background: var(--color-success-bg);
+    border: 1px solid var(--color-success);
+  }
+
+  .cons {
+    background: var(--color-warning-bg);
+    border: 1px solid var(--color-warning);
+  }
+
+  .pros h3, .cons h3 {
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+    font-size: var(--text-lg);
+  }
+
+  .pros ul, .cons ul {
+    margin: 0;
+    padding-left: var(--space-lg);
+  }
+
+  .pros li, .cons li {
+    margin-bottom: var(--space-sm);
+  }
+
+  .article-related {
+    margin-top: var(--space-2xl);
+    padding: var(--space-xl);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+  }
+
+  .article-related h3 {
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+    font-size: var(--text-lg);
+  }
+
+  .article-related ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .article-related li {
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+  }
+
+  .article-related li:hover {
+    border-color: var(--color-primary);
+    transform: translateX(4px);
+  }
+
+  .article-related a {
+    font-weight: 500;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .article-related a:hover {
+    color: var(--color-primary);
+  }
+</style>

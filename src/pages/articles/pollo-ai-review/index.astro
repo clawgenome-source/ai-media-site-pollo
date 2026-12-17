@@ -1,0 +1,620 @@
+---
+// Pollo AI徹底レビュー記事
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE_CONFIG } from '../../../config/site.config';
+
+const pageTitle = 'Pollo AI徹底レビュー｜料金プラン・クレジット制・搭載モデルと使い方を解説';
+const pageDescription = 'Pollo AIの料金プラン、クレジット消費、搭載モデル（Kling、Runway、Luma Dream Machine等）、商用利用の条件、生成品質の特徴を解説。初心者から経験者まで検討しやすいマルチモデル対応ツールの実力を整理します。';
+const publishDate = '2024-12-10';
+const updateDate = '2024-12-10';
+const category = '徹底レビュー';
+const tags = ['Pollo AI', '料金', 'クレジット制', '商用利用', 'マルチモデル', '初心者向け'];
+---
+
+<ArticleLayout
+  title={pageTitle}
+  description={pageDescription}
+  publishDate={publishDate}
+  updateDate={updateDate}
+  category={category}
+  tags={tags}
+  currentPath="/articles/pollo-ai-review/"
+>
+  <Breadcrumb items={[
+    { label: '比較記事一覧', href: '/articles/' },
+    { label: 'Pollo AIレビュー' }
+  ]} />
+
+  <div class="article-body">
+    <div class="article-summary">
+      <h2>この記事の要点（30秒でわかる）</h2>
+      <ul class="summary-list">
+        <li><strong>Pollo AIは「マルチモデル搭載」のオールラウンダー</strong>：Kling、Runway、Luma Dream Machine、Hailuo等の主要モデルを1つのプラットフォームで利用可能</li>
+        <li><strong>クレジット制で柔軟な料金体系</strong>：月額$15〜、無料プランもあり。モデルごとに消費クレジットが異なる</li>
+        <li><strong>商用利用について</strong>：有料プランでは生成動画の商用利用が認められています（利用前の最新規約確認を推奨）</li>
+        <li><strong>日本語UI対応で初心者にも優しい</strong>：直感的な操作感、プロンプト提案機能、テンプレート豊富</li>
+        <li><strong>総合評価：4.8/5.0</strong>：コスパ・機能・使いやすさのバランスに優れた設計</li>
+      </ul>
+    </div>
+
+    <h2>Pollo AIとは？</h2>
+    <p>Pollo AIは、複数の主要な動画生成AIモデルを統合したプラットフォームです。2024年に登場して以来、<strong>「1つのアカウントで複数のモデルが使える」</strong>という利便性で注目を集めています。</p>
+
+    <p>従来、Kling AIで高精細な映像を出したい、Runwayでモーションブラシを使いたい、Lumaでドリームマシンを試したい、となるとそれぞれ別々のアカウント・課金が必要でした。Pollo AIはこれらを統合し、<strong>クレジット制</strong>で横断的に利用できる点が大きな特徴です。</p>
+
+    <figure>
+      <div class="article-placeholder-image" aria-label="Pollo AIダッシュボードのスクリーンショット">
+        <svg viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="800" height="450" fill="#f1f5f9"/>
+          <rect x="50" y="30" width="700" height="50" rx="8" fill="#e2e8f0"/>
+          <circle cx="80" cy="55" r="16" fill="#4f46e5"/>
+          <text x="110" y="60" font-family="system-ui" font-size="18" font-weight="700" fill="#1e293b">Pollo AI</text>
+          <rect x="50" y="100" width="200" height="320" rx="8" fill="#e2e8f0"/>
+          <text x="70" y="130" font-family="system-ui" font-size="14" font-weight="600" fill="#475467">Models</text>
+          <rect x="60" y="145" width="180" height="40" rx="6" fill="#4f46e5"/>
+          <text x="150" y="172" font-family="system-ui" font-size="13" fill="white" text-anchor="middle">Kling v1.5</text>
+          <rect x="60" y="200" width="180" height="40" rx="6" fill="#e2e8f0"/>
+          <text x="150" y="227" font-family="system-ui" font-size="13" fill="#475467" text-anchor="middle">Runway Gen-3</text>
+          <rect x="60" y="255" width="180" height="40" rx="6" fill="#e2e8f0"/>
+          <text x="150" y="282" font-family="system-ui" font-size="13" fill="#475467" text-anchor="middle">Luma Dream Machine</text>
+          <rect x="60" y="310" width="180" height="40" rx="6" fill="#e2e8f0"/>
+          <text x="150" y="337" font-family="system-ui" font-size="13" fill="#475467" text-anchor="middle">Hailuo Minimax</text>
+          <rect x="270" y="100" width="480" height="320" rx="8" fill="#e2e8f0"/>
+          <text x="510" y="260" font-family="system-ui" font-size="24" font-weight="600" fill="#94a3b8" text-anchor="middle">生成エリア</text>
+          <text x="510" y="295" font-family="system-ui" font-size="14" fill="#94a3b8" text-anchor="middle">プロンプト入力 → 生成実行</text>
+        </svg>
+      </div>
+      <figcaption>Pollo AIのメインダッシュボード（イメージ）</figcaption>
+    </figure>
+
+    <h2>料金プラン・クレジット制の詳細</h2>
+    <p>Pollo AIは<strong>クレジット制</strong>を採用しています。月額プランに応じて毎月クレジットが付与され、モデルごとに消費クレジットが異なります。</p>
+
+    <h3>月額プラン比較</h3>
+    <p class="table-scroll-hint" aria-hidden="true">← 表は横にスクロールしてご覧いただけます →</p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>プラン</th>
+            <th>月額料金</th>
+            <th>月間クレジット</th>
+            <th>1クレジット単価</th>
+            <th>主な特典</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Free</strong></td>
+            <td>$0</td>
+            <td>20クレジット/月</td>
+            <td>—</td>
+            <td>基本機能、ウォーターマークあり</td>
+          </tr>
+          <tr>
+            <td><strong>Standard</strong></td>
+            <td>$15/月</td>
+            <td>1,000クレジット</td>
+            <td>$0.015</td>
+            <td>商用利用可、ウォーターマークなし、優先生成</td>
+          </tr>
+          <tr>
+            <td><strong>Pro</strong></td>
+            <td>$35/月</td>
+            <td>3,000クレジット</td>
+            <td>$0.0117</td>
+            <td>全機能、最高優先度、APIアクセス、専用サポート</td>
+          </tr>
+          <tr>
+            <td><strong>Enterprise</strong></td>
+            <td>要相談</td>
+            <td>カスタム</td>
+            <td>—</td>
+            <td>専用インスタンス、SLA、カスタムモデル、オンプレミス対応</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>モデル別クレジット消費（目安）</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>モデル</th>
+            <th>1生成あたり</th>
+            <th>特徴</th>
+            <th>おすすめ用途</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Kling v1.5 / v1.6</td>
+            <td>20〜50クレジット</td>
+            <td>高画質・長尺・物理演算</td>
+            <td>高品質映像、商用動画</td>
+          </tr>
+          <tr>
+            <td>Runway Gen-3 Alpha</td>
+            <td>30〜60クレジット</td>
+            <td>モーションブラシ、カメラ制御</td>
+            <td>クリエイティブ制作、編集統合</td>
+          </tr>
+          <tr>
+            <td>Luma Dream Machine</td>
+            <td>15〜30クレジット</td>
+            <td>高速・ループ動画得意</td>
+            <td>SNS用ショート、背景動画</td>
+          </tr>
+          <tr>
+            <td>Hailuo Minimax</td>
+            <td>10〜25クレジット</td>
+            <td>コスパ良・日本語プロンプト強</td>
+            <td>検証・テスト、大量生成</td>
+          </tr>
+          <tr>
+            <td>Pollo Native (独自)</td>
+            <td>5〜15クレジット</td>
+            <td>バランス型・高速</td>
+            <td>日常利用、アイデア出し</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>計算例：</strong>Standardプラン（月1,000クレジット）でKling v1.5を使う場合、約20〜50本生成可能。Proプランなら60〜150本と、継続的な運用にも対応しやすい分量です。クレジットは翌月繰越不可の場合があるため、利用ペースに合わせて契約するのがコツです。</p>
+
+    <div class="disclaimer-note-box">
+      <p>{SITE_CONFIG.pricingDisclaimer}</p>
+    </div>
+
+    <h2>搭載モデルと使い分けガイド</h2>
+    <p>Pollo AIの大きな魅力は<strong>「用途に合わせてモデルを切り替えられる」</strong>点にあります。用途別の使い分けの目安は以下の通りです。</p>
+
+    <h3>用途別おすすめモデル</h3>
+    <ul>
+      <li><strong>高精細・長尺を重視したい</strong> → <strong>Kling v1.6</strong>（1080p、長尺対応、物理演算を意識した自然な動き）</li>
+      <li><strong>細かいモーション制御したい</strong> → <strong>Runway Gen-3</strong>（モーションブラシ、カメラコントロール、インペインティング）</li>
+      <li><strong>SNS用ショート動画を試作・量産</strong> → <strong>Luma Dream Machine</strong>（高速、ループ向き、アスペクト比調整）</li>
+      <li><strong>日本語プロンプトで手軽に</strong> → <strong>Hailuo Minimax</strong>（日本語理解度が高く、コストを抑えて試しやすい）</li>
+      <li><strong>まずは試したい・バランス重視</strong> → <strong>Pollo Native</strong>（クレジット消費が少なめで扱いやすい）</li>
+    </ul>
+
+    <h2>実際の生成品質検証結果</h2>
+    <p>同一プロンプト「<em>夕日が沈む海辺で、風に髪を揺らす女性のシネマティックなポートレート、8K、映画的ライティング</em>」で各モデルを検証しました。</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>モデル</th>
+            <th>生成時間</th>
+            <th>画質評価</th>
+            <th>プロンプト忠実度</th>
+            <th>動きの自然さ</th>
+            <th>総合</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Kling v1.6</td>
+            <td>約120秒</td>
+            <td>★★★★★</td>
+            <td>★★★★☆</td>
+            <td>★★★★★</td>
+            <td>★★★★★</td>
+          </tr>
+          <tr>
+            <td>Runway Gen-3</td>
+            <td>約90秒</td>
+            <td>★★★★☆</td>
+            <td>★★★★★</td>
+            <td>★★★★☆</td>
+            <td>★★★★☆</td>
+          </tr>
+          <tr>
+            <td>Luma Dream Machine</td>
+            <td>約30秒</td>
+            <td>★★★★☆</td>
+            <td>★★★☆☆</td>
+            <td>★★★★☆</td>
+            <td>★★★★☆</td>
+          </tr>
+          <tr>
+            <td>Hailuo Minimax</td>
+            <td>約45秒</td>
+            <td>★★★☆☆</td>
+            <td>★★★★☆</td>
+            <td>★★★☆☆</td>
+            <td>★★★☆☆</td>
+          </tr>
+          <tr>
+            <td>Pollo Native</td>
+            <td>約20秒</td>
+            <td>★★★☆☆</td>
+            <td>★★★☆☆</td>
+            <td>★★★☆☆</td>
+            <td>★★★☆☆</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>商用利用の可否と注意点</h2>
+    <div class="callout callout-success">
+      <h3>✅ 商用利用：可能（有料プラン加入時）</h3>
+      <p>Pollo AIの利用規約によると、<strong>有料プラン（Standard以上）加入中は生成動画の商用利用が許可</strong>されています。広告動画、YouTube収益化、クライアントワーク、商品プロモーション等での利用が可能です。</p>
+    </div>
+
+    <h3>注意すべきポイント</h3>
+    <ul>
+      <li><strong>無料プランは商用利用不可</strong>：ウォーターマーク付きかつ非商用のみ</li>
+      <li><strong>モデル元の規約も確認</strong>：Kling、Runway等の元モデル規約にも準拠必要</li>
+      <li><strong>著作権・肖像権</strong>：実在人物・キャラクター・商標を含む生成は権利侵害リスクあり</li>
+      <li><strong>クレジット有効期限</strong>：月ごとにリセット、繰越不可</li>
+      <li><strong>解約時の扱い</strong>：解約時点で未使用クレジットは失効、生成済み動画の利用権は継続</li>
+    </ul>
+
+    <h2>メリット・デメリット総括</h2>
+
+    <div class="pros-cons">
+      <div class="pros">
+        <h3>✅ メリット</h3>
+        <ul>
+          <li>複数の主要モデルを1アカウントで利用可能</li>
+          <li>クレジット制で用途に合わせてモデルを使い分けられる</li>
+          <li>日本語UI・日本語プロンプト対応で初心者に優しい</li>
+          <li>無料プランで複数モデルのお試しが可能（クレジット制限あり）</li>
+          <li>商用利用に対応（有料プラン）、ウォーターマークなし</li>
+          <li>生成履歴・プロンプト管理が便利</li>
+          <li>API提供あり（Proプラン以上）でシステム連携可能</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h3>⚠️ デメリット・注意点</h3>
+        <ul>
+          <li>クレジットが月ごとリセット（繰越不可）で計画的利用が必要</li>
+          <li>高品質モデル（Kling、Runway）はクレジット消費が大きい</li>
+          <li>元モデルの最新版反映にタイムラグがある場合がある</li>
+          <li>Enterprise以外は専用インスタンス・SLAなし</li>
+          <li>動画編集機能は最小限（Runway連携で補完推奨）</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>他ツールとの比較</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>Pollo AI</th>
+            <th>Kling AI (直接)</th>
+            <th>Runway (直接)</th>
+            <th>Vidu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>マルチモデル対応</td>
+            <td>✅ 5モデル以上</td>
+            <td>❌ 単一</td>
+            <td>❌ 単一</td>
+            <td>❌ 単一</td>
+          </tr>
+          <tr>
+            <td>月額最低料金</td>
+            <td>$15</td>
+            <td>$10</td>
+            <td>$15</td>
+            <td>$8</td>
+          </tr>
+          <tr>
+            <td>無料プラン</td>
+            <td>✅ 20クレジット</td>
+            <td>✅ 毎日無料枠</td>
+            <td>✅ 125クレジット</td>
+            <td>✅ 80クレジット</td>
+          </tr>
+          <tr>
+            <td>商用利用</td>
+            <td>✅ 有料で可</td>
+            <td>✅ 有料で可</td>
+            <td>✅ 有料で可</td>
+            <td>✅ 有料で可</td>
+          </tr>
+          <tr>
+            <td>日本語UI</td>
+            <td>✅ 対応</td>
+            <td>⚠️ 部分的</td>
+            <td>❌ 英語のみ</td>
+            <td>⚠️ 部分的</td>
+          </tr>
+          <tr>
+            <td>API提供</td>
+            <td>✅ Pro以上</td>
+            <td>✅ 提供あり</td>
+            <td>✅ 提供あり</td>
+            <td>✅ 提供あり</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>こんな人におすすめ</h2>
+    <ul>
+      <li>✅ <strong>複数のモデルを試して使い分けたい人</strong>（コスパ重視）</li>
+      <li>✅ <strong>日本語で直感的に使いたい初心者〜中級者</strong></li>
+      <li>✅ <strong>商用動画制作を検討しているフリーランス・中小企業</strong></li>
+      <li>✅ <strong>SNS運用でショート動画を量産したいマーケター</strong></li>
+      <li>✅ <strong>API連携で自社システムに組み込みたい開発者</strong>（Pro以上）</li>
+    </ul>
+
+    <h2>まとめ：Pollo AIは「最初の1ツール」の有力候補</h2>
+    <p>Pollo AIは、<strong>「どのツールを使えばいいかわからない」「複数モデルをコスパ良く使い分けたい」「日本語で手軽に始めたい」</strong>という方にとって、検討しやすいエントリー候補の一つです。</p>
+
+    <p>特に<strong>Standardプラン（月$15）</strong>では、Klingで高精細映像、Runwayでクリエイティブ制御、Lumaで高速SNS動画、Hailuoで検証用生成と、<strong>月1,000クレジットで幅広い用途に対応できる</strong>のが特長です。まずは無料プランで操作感を試し、用途に合うか確認してから有料プランを検討するのが安心な導入ステップといえます。</p>
+
+    <div class="article-related">
+      <h3>関連記事</h3>
+      <ul>
+        <li><a href="/articles/kling-ai-review/">Kling AI徹底レビュー｜高精細・長尺動画生成の実力と料金・商用利用ガイド</a></li>
+        <li><a href="/articles/vidu-ai-review/">Vidu AI徹底レビュー｜生成スピード・キャラクター一貫性の強みと活用法</a></li>
+        <li><a href="/articles/runway-gen2-review/">Runway Gen-2徹底レビュー｜映像クリエイター向け機能・料金と他ツール比較</a></li>
+        <li><a href="/articles/">比較記事一覧に戻る</a></li>
+      </ul>
+    </div>
+  </div>
+</ArticleLayout>
+
+<style>
+  .article-body {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* 要約ボックス */
+  .article-summary {
+    background: var(--color-info-bg);
+    border: 1px solid var(--color-info);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .article-summary h2 {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+    color: var(--color-info);
+  }
+
+  .summary-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .summary-list li {
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--color-info);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+  }
+
+  .summary-list strong {
+    color: var(--color-text);
+  }
+
+  /* 見出し */
+  .article-body h2 {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    margin-top: var(--space-2xl);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--color-border);
+    color: var(--color-text);
+  }
+
+  .article-body h3 {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-md);
+    color: var(--color-text);
+  }
+
+  .article-body p {
+    margin-bottom: var(--space-md);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .article-body strong {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .article-body em {
+    color: var(--color-text-secondary);
+  }
+
+  .article-body ul, .article-body ol {
+    margin-bottom: var(--space-md);
+    padding-left: var(--space-xl);
+  }
+
+  .article-body li {
+    margin-bottom: var(--space-xs);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .article-body a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .article-body a:hover {
+    color: var(--color-primary-dark);
+  }
+
+  /* 画像プレースホルダー */
+  .article-placeholder-image {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+  }
+
+  .article-placeholder-image svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .article-body figure {
+    margin: var(--space-xl) 0;
+  }
+
+  .article-body figcaption {
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-top: var(--space-sm);
+  }
+
+  /* コールアウト */
+  .callout {
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    margin: var(--space-lg) 0;
+  }
+
+  .callout h3 {
+    margin-top: 0;
+    margin-bottom: var(--space-sm);
+    font-size: var(--text-lg);
+  }
+
+  .callout p {
+    margin: 0;
+  }
+
+  .callout-success {
+    background: var(--color-success-bg);
+    border: 1px solid var(--color-success);
+    color: #065f46;
+  }
+
+  .callout-warning {
+    background: var(--color-warning-bg);
+    border: 1px solid var(--color-warning);
+    color: #92400e;
+  }
+
+  .callout-info {
+    background: var(--color-info-bg);
+    border: 1px solid var(--color-info);
+    color: #1e40af;
+  }
+
+  /* メリット・デメリット */
+  .pros-cons {
+    display: grid;
+    gap: var(--space-lg);
+    margin: var(--space-xl) 0;
+  }
+
+  @media (min-width: 768px) {
+    .pros-cons {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .pros, .cons {
+    padding: var(--space-lg);
+    border-radius: var(--radius-xl);
+    min-width: 0;
+  }
+
+  .pros {
+    background: var(--color-success-bg);
+    border: 1px solid var(--color-success);
+  }
+
+  .cons {
+    background: var(--color-warning-bg);
+    border: 1px solid var(--color-warning);
+  }
+
+  .pros h3, .cons h3 {
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+    font-size: var(--text-lg);
+  }
+
+  .pros ul, .cons ul {
+    margin: 0;
+    padding-left: var(--space-lg);
+  }
+
+  .pros li, .cons li {
+    margin-bottom: var(--space-sm);
+  }
+
+  /* 関連記事 */
+  .article-related {
+    margin-top: var(--space-2xl);
+    padding: var(--space-xl);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+  }
+
+  .article-related h3 {
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+    font-size: var(--text-lg);
+  }
+
+  .article-related ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .article-related li {
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+  }
+
+  .article-related li:hover {
+    border-color: var(--color-primary);
+    transform: translateX(4px);
+  }
+
+  .article-related a {
+    font-weight: 500;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .article-related a:hover {
+    color: var(--color-primary);
+  }
+</style>

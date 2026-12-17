@@ -1,0 +1,472 @@
+---
+// 比較記事一覧ページ
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import CTASection from '../../components/CTASection.astro';
+import { SITE_CONFIG, SITE_ARTICLES } from '../../config/site.config';
+
+const pageTitle = '比較記事一覧';
+const pageDescription =
+  'AI動画生成ツールの詳細比較・検証記事一覧。Pollo AI、Kling AI、Vidu、Runway Gen-2など主要ツールの料金・機能・商用利用・使い方を解説しています。';
+
+const allArticles = SITE_ARTICLES;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: `${SITE_CONFIG.url}/articles/`,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: allArticles.map((article, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: new URL(article.href, SITE_CONFIG.url).toString(),
+      name: article.title,
+    })),
+  },
+};
+
+const categories = [
+  { id: 'all', label: 'すべて', count: allArticles.length },
+  { id: '徹底レビュー', label: '徹底レビュー', count: allArticles.length },
+];
+
+const popularTags = [
+  'Pollo AI',
+  'Kling AI',
+  'Vidu AI',
+  'Runway Gen-2',
+  '料金',
+  '商用利用',
+  '高画質',
+  '高速生成',
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  structuredData={structuredData}
+  currentPath="/articles/"
+>
+  <div class="articles-page">
+    <div class="container">
+      <Breadcrumb items={[{ label: '比較記事一覧' }]} />
+    </div>
+
+    <header class="page-header">
+      <div class="container">
+        <div class="pr-banner articles-pr-banner" role="note" aria-label="広告表記">
+          <span class="pr-banner-badge">PR</span>
+          <span>{SITE_CONFIG.prDisclosureShort}</span>
+          <a href="/disclaimer/#affiliate">広告表記について</a>
+        </div>
+        <h1 class="page-title">比較記事一覧</h1>
+        <p class="page-description">
+          主要AI動画生成ツールのレビュー・比較記事を掲載しています。目的や予算に合わせて各ツールの特徴をご確認ください。
+        </p>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="articles-layout">
+        <aside class="articles-sidebar" aria-label="フィルター">
+          <div class="sidebar-card">
+            <h2 class="sidebar-title">カテゴリ</h2>
+            <ul class="category-list" role="listbox" aria-label="カテゴリフィルター">
+              {categories.map((cat) => (
+                <li>
+                  <button
+                    type="button"
+                    class={`category-btn ${cat.id === 'all' ? 'active' : ''}`}
+                    data-category={cat.id}
+                    role="option"
+                    aria-selected={cat.id === 'all'}
+                  >
+                    <span class="cat-label">{cat.label}</span>
+                    <span class="cat-count">({cat.count})</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <h2 class="sidebar-title">タグで絞り込む</h2>
+            <div class="tag-cloud" role="list" aria-label="人気タグ">
+              {popularTags.map((tag) => (
+                <a href={`/articles/?tag=${encodeURIComponent(tag)}`} class="tag-link" data-tag={tag} role="listitem">
+                  {tag}
+                </a>
+              ))}
+            </div>
+            <button type="button" id="reset-tag-filter" class="btn btn-outline btn-sm btn-block reset-tag-btn" hidden>
+              絞り込みを解除
+            </button>
+          </div>
+
+          <div class="sidebar-card">
+            <h2 class="sidebar-title">クイック診断</h2>
+            <p class="sidebar-desc">どのツールが合うか迷ったら、5つの質問の診断で候補を絞り込めます。</p>
+            <a href="/#diagnosis-title" class="btn btn-primary btn-block" style="margin-top: var(--space-md);">診断を始める</a>
+          </div>
+        </aside>
+
+        <section class="articles-main" aria-labelledby="articles-list-title">
+          <div class="articles-toolbar">
+            <h2 id="articles-list-title" class="articles-list-title">
+              記事一覧 <span class="articles-count">（{allArticles.length}件）</span>
+            </h2>
+            <div class="sort-options">
+              <label for="sort-select" class="sr-only">並び順</label>
+              <select id="sort-select" class="sort-select">
+                <option value="newest">新着順</option>
+                <option value="oldest">古い順</option>
+                <option value="readtime">読了時間順</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="articles-grid grid grid-1" id="articles-grid">
+            {allArticles.map((article) => (
+              <ArticleCard
+                title={article.title}
+                excerpt={article.excerpt}
+                href={article.href}
+                image={article.image}
+                imageAlt={article.imageAlt}
+                category={article.category}
+                publishDate={article.publishDate}
+                updateDate={article.updateDate}
+                readTime={article.readTime}
+                tags={article.tags}
+                featured={article.featured}
+              />
+            ))}
+          </div>
+
+          <p id="empty-filter-message" class="empty-filter-message" hidden>
+            該当する記事が見つかりませんでした。条件をリセットして再度お試しください。
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <CTASection variant="secondary" />
+  </div>
+</BaseLayout>
+
+<style>
+  .articles-page {
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-3xl);
+  }
+
+  .page-header {
+    padding: var(--space-2xl) 0 var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .articles-pr-banner {
+    margin-bottom: var(--space-lg);
+  }
+
+  .page-title {
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    margin-bottom: var(--space-sm);
+    color: var(--color-text);
+  }
+
+  .page-description {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    max-width: 700px;
+    margin: 0;
+  }
+
+  .articles-layout {
+    display: grid;
+    gap: var(--space-xl);
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .articles-layout > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .articles-layout {
+      grid-template-columns: 260px 1fr;
+      align-items: start;
+    }
+  }
+
+  .articles-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-xl));
+  }
+
+  @media (max-width: 1023px) {
+    .articles-sidebar {
+      position: static;
+    }
+  }
+
+  .sidebar-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
+  }
+
+  .sidebar-title {
+    font-size: var(--text-base);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+    color: var(--color-text);
+  }
+
+  .category-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .category-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    text-align: left;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .category-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background: var(--color-info-bg);
+  }
+
+  .category-btn.active {
+    background: var(--gradient-primary);
+    border-color: var(--color-primary);
+    color: white;
+  }
+
+  .category-btn.active .cat-count {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .cat-label {
+    font-weight: 500;
+  }
+
+  .cat-count {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .tag-link {
+    font-size: var(--text-sm);
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    color: var(--color-text-secondary);
+    transition: all var(--transition-fast);
+    text-decoration: none;
+  }
+
+  .tag-link:hover,
+  .tag-link.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+    text-decoration: none;
+  }
+
+  .reset-tag-btn {
+    margin-top: var(--space-md);
+  }
+
+  .sidebar-desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+  }
+
+  .articles-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .articles-list-title {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .articles-count {
+    font-size: var(--text-base);
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+
+  .sort-select {
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    min-width: 140px;
+  }
+
+  .sort-select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-info-bg);
+  }
+
+  .articles-grid {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  @media (min-width: 768px) {
+    .articles-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .empty-filter-message {
+    padding: var(--space-xl);
+    text-align: center;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const categoryBtns = document.querySelectorAll('.category-btn');
+    const articlesGrid = document.getElementById('articles-grid');
+    const articlesCount = document.querySelector('.articles-count');
+    const sortSelect = document.getElementById('sort-select');
+    const tagLinks = document.querySelectorAll('.tag-link');
+    const resetTagBtn = document.getElementById('reset-tag-filter');
+    const emptyMsg = document.getElementById('empty-filter-message');
+
+    if (!articlesGrid) return;
+
+    let activeCategory = 'all';
+    const params = new URLSearchParams(window.location.search);
+    let activeTag = params.get('tag') || '';
+
+    function applyFilterAndSort() {
+      const cards = Array.from(articlesGrid.querySelectorAll('.article-card'));
+
+      // ソート
+      const sortBy = sortSelect ? sortSelect.value : 'newest';
+      cards.sort((a, b) => {
+        if (sortBy === 'oldest') {
+          return (a.dataset.date || '').localeCompare(b.dataset.date || '');
+        }
+        if (sortBy === 'readtime') {
+          return Number(a.dataset.readtime || 0) - Number(b.dataset.readtime || 0);
+        }
+        return (b.dataset.date || '').localeCompare(a.dataset.date || '');
+      });
+      cards.forEach((card) => articlesGrid.appendChild(card));
+
+      // フィルタリング
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const catMatch = activeCategory === 'all' || card.dataset.category === activeCategory;
+        const cardTags = (card.dataset.tags || '').split(',');
+        const tagMatch = !activeTag || cardTags.includes(activeTag);
+        const visible = catMatch && tagMatch;
+        card.style.display = visible ? '' : 'none';
+        if (visible) visibleCount++;
+      });
+
+      if (articlesCount) {
+        articlesCount.textContent = `（${visibleCount}件）`;
+      }
+
+      if (emptyMsg) {
+        emptyMsg.hidden = visibleCount > 0;
+      }
+
+      tagLinks.forEach((link) => {
+        link.classList.toggle('active', link.dataset.tag === activeTag);
+      });
+
+      if (resetTagBtn) {
+        resetTagBtn.hidden = !activeTag;
+      }
+    }
+
+    categoryBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        categoryBtns.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        activeCategory = btn.dataset.category || 'all';
+        applyFilterAndSort();
+      });
+    });
+
+    if (sortSelect) {
+      sortSelect.addEventListener('change', applyFilterAndSort);
+    }
+
+    if (resetTagBtn) {
+      resetTagBtn.addEventListener('click', () => {
+        activeTag = '';
+        const url = new URL(window.location.href);
+        url.searchParams.delete('tag');
+        window.history.replaceState({}, '', url.toString());
+        applyFilterAndSort();
+      });
+    }
+
+    applyFilterAndSort();
+  });
+</script>
